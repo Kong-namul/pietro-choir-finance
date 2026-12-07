@@ -40,6 +40,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 #pdf.on{display:inline-flex}
 #pdf[disabled]{color:var(--g2);border-color:var(--g3);cursor:default}
 .shot #pdf,.shot main.wrap+div{display:none!important}
+.shot body{width:1280px}
 .hero{padding:clamp(56px,10vw,120px) 0 clamp(14px,2vw,22px)}
 .hero h1{margin:0;font-size:clamp(34px,6.4vw,76px);line-height:1.08;font-weight:300;letter-spacing:0;text-wrap:balance}
 .hero h1 b{font-weight:700}
@@ -218,11 +219,11 @@ async function savePdf(){
     if(!window.jspdf)await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     document.documentElement.classList.add('shot');
     let canvas;
-    try{canvas=await html2canvas(document.body,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false})}
+    try{canvas=await html2canvas(document.body,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:1280,width:1280,scrollX:0,scrollY:0})}
     finally{document.documentElement.classList.remove('shot')}
-    const w=210,h=Math.max(1,w*canvas.height/canvas.width);
-    const pdf=new window.jspdf.jsPDF({unit:'mm',format:[w,h],orientation:h>=w?'p':'l',compress:true});
-    pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',0,0,w,h);
+    const PW=210,MG=12,iw=PW-MG*2,ih=Math.max(1,iw*canvas.height/canvas.width),PH=ih+MG*2;
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:[PW,PH],orientation:'p',compress:true});
+    pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',MG,MG,iw,ih);
     const name=`삐에뜨로 성가대 회비 ${Y}년 ${M+1}월.pdf`,blob=pdf.output('blob');
     if(DL){await DL.save({filename:name,data:blob})}
     else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
