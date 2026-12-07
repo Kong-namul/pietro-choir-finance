@@ -1,2 +1,2 @@
-# pedro-choir-finance
-Pedro Choir membership dues and financial settlement records
+# pietro-choir-finance
+Pietro Choir membership dues and financial settlement records
