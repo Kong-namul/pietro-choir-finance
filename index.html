@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .tag.on{color:var(--ink);border-color:var(--ink)}
 .empty{margin:0;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--g3);color:var(--g1)}
 </style>
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="sec">
     <header><h2>이달 결산</h2></header>
     <div><ul class="rows" id="ledger"></ul></div>
@@ -103,6 +103,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
     <div>
       <div class="dues" id="dues"></div>
     </div>
+  </section>
+</main>
+<main class="wrap" id="rmain" hidden>
+  <section class="sec">
+    <header><h2>축일</h2><div class="side" id="rn"></div></header>
+    <div id="roster"></div>
   </section>
 </main>
 <div style="height:clamp(64px,10vw,120px)" aria-hidden="true"></div>
@@ -137,7 +143,7 @@ body{font-size:12px}
 main.wrap+div{display:none}
 .empty{padding:8px 0}}
 </style>
-<script type="application/json" id="data">{"updated": "2026-12-07", "years": {"2026": {"label": "2026", "rows": {"carry": [187100, 178381, 143386, 178401, 114915, 149930, 616932, 443184, 17361, 52368, 77372, 167378], "dues": [40000, 45000, 35000, 45000, 35000, 35000, 35000, 35000, 35000, 25000, 70000, 5000], "donation": [0, 0, 0, 50000, 0, 200000, 0, 30000, 0, 0, 0, 0], "mt": [0, 0, 0, 0, 0, 280000, 140000, 540000, 0, 0, 0, 0], "etc": [1, 15, 15, 514, 15, 12, 12, 537, 7, 4, 6, 12], "unk": [0, 0, 0, 100000, 0, 0, 100000, 0, 0, 0, 20000, 0], "exp": [-48720, -80010, 0, -259000, 0, -48010, -448760, -1031360, 0, 0, 0, 0], "bal": [178381, 143386, 178401, 114915, 149930, 616932, 443184, 17361, 52368, 77372, 167378, 172390]}, "members": [["홍찬기", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["장상은", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["남수정", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", null]], ["박선주", ["납부", "납부", "납부", "제외", "납부", "납부", "납부", "납부", "납부", "납부", "납부", null]], ["황정혁", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["이희준", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "미납", "미납", null]], ["신규섭", ["납부", "납부", "납부", "납부", "납부", "납부", "미납", "미납", "납부", "미납", "미납", null]], ["박보영", ["납부", "납부", "납부", "납부", null, null, null, null, null, null, null, null]], ["강미나", [null, null, null, null, null, null, "납부", "납부", null, null, null, null]], ["김희은", [null, null, null, null, null, null, null, null, null, null, "납부", null]], ["이영준", [null, null, null, null, "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["이지원", [null, null, null, null, null, null, null, null, null, null, null, "납부"]], ["남솔잎", ["납부", "납부", null, null, null, null, null, null, null, null, null, null]], ["강한솔", ["환불", "환불", "환불", null, null, null, null, null, null, null, null, null]]], "expenses": [["01-12", -48720, "세모쇄", "확인 중"], ["02-23", -80010, "세모쇄", "확인 중"], ["04-19", -259000, "다홍 난곡2호점", "확인 중"], ["06-01", -51610, "세모쇄", "확인 중"], ["06-02", -48010, "세모쇄", "확인 중"], ["06-04", 51610, "세모쇄 (6/1 결제 취소)", "취소"], ["07-01", -160000, "네이버페이", "확인 중"], ["07-01", -265000, "네이버페이", "확인 중"], ["07-04", -8200, "쿠팡", "확인 중"], ["07-07", -5300, "알파 서울대역점", "확인 중"], ["07-08", -10260, "쿠팡", "확인 중"], ["08-03", -160000, "네이버페이", "확인 중"], ["08-05", 10260, "7/8 쿠팡 결제분 환급", "환급"], ["08-07", -307790, "롯데마트 월드타워점", "MT"], ["08-08", -209970, "인제 하나로마트", "MT"], ["08-08", -38310, "인제 하나로마트", "MT"], ["08-12", -55550, "이희준 (기름값, 장보기)", "MT"], ["08-12", -50000, "홍찬기 (기름값)", "MT"], ["08-12", -50000, "남수정 (기름값)", "MT"], ["08-12", -50000, "이재아 (기름값)", "MT"], ["08-12", -120000, "홍찬기", "확인 중"]], "donations": [["04-20", 50000, "이재아 선생님 (회식 찬조)"], ["06-30", 200000, "이름 없음"], ["08-07", 30000, "반주자 선생님"]], "notes": {}}, "2027": {"label": "2027", "rows": {"dues": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "donation": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "mt": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "etc": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "unk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "exp": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "carry": [172390, null, null, null, null, null, null, null, null, null, null, null], "bal": [null, null, null, null, null, null, null, null, null, null, null, null]}, "members": [["홍찬기", [null, null, null, null, null, null, null, null, null, null, null, null]], ["장상은", [null, null, null, null, null, null, null, null, null, null, null, null]], ["남수정", [null, null, null, null, null, null, null, null, null, null, null, null]], ["박선주", [null, null, null, null, null, null, null, null, null, null, null, null]], ["황정혁", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이희준", [null, null, null, null, null, null, null, null, null, null, null, null]], ["신규섭", [null, null, null, null, null, null, null, null, null, null, null, null]], ["김희은", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이지원", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이영준", [null, null, null, null, null, null, null, null, null, null, null, null]]], "expenses": [], "donations": [], "notes": {}}}, "current": "2026"}</script>
+<script type="application/json" id="data">{"updated": "2026-12-07", "years": {"2026": {"label": "2026", "rows": {"carry": [187100, 178381, 143386, 178401, 114915, 149930, 616932, 443184, 17361, 52368, 77372, 167378], "dues": [40000, 45000, 35000, 45000, 35000, 35000, 35000, 35000, 35000, 25000, 70000, 5000], "donation": [0, 0, 0, 50000, 0, 200000, 0, 30000, 0, 0, 0, 0], "mt": [0, 0, 0, 0, 0, 280000, 140000, 540000, 0, 0, 0, 0], "etc": [1, 15, 15, 514, 15, 12, 12, 537, 7, 4, 6, 12], "unk": [0, 0, 0, 100000, 0, 0, 100000, 0, 0, 0, 20000, 0], "exp": [-48720, -80010, 0, -259000, 0, -48010, -448760, -1031360, 0, 0, 0, 0], "bal": [178381, 143386, 178401, 114915, 149930, 616932, 443184, 17361, 52368, 77372, 167378, 172390]}, "members": [["홍찬기", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["장상은", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["남수정", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", null]], ["박선주", ["납부", "납부", "납부", "제외", "납부", "납부", "납부", "납부", "납부", "납부", "납부", null]], ["황정혁", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["이희준", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "미납", "미납", null]], ["신규섭", ["납부", "납부", "납부", "납부", "납부", "납부", "미납", "미납", "납부", "미납", "미납", null]], ["박보영", ["납부", "납부", "납부", "납부", null, null, null, null, null, null, null, null]], ["강미나", [null, null, null, null, null, null, "납부", "납부", null, null, null, null]], ["김희은", [null, null, null, null, null, null, null, null, null, null, "납부", null]], ["이영준", [null, null, null, null, "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["이지원", [null, null, null, null, null, null, null, null, null, null, null, "납부"]], ["남솔잎", ["납부", "납부", null, null, null, null, null, null, null, null, null, null]], ["강한솔", ["환불", "환불", "환불", null, null, null, null, null, null, null, null, null]]], "expenses": [["01-12", -48720, "세모쇄", "확인 중"], ["02-23", -80010, "세모쇄", "확인 중"], ["04-19", -259000, "다홍 난곡2호점", "확인 중"], ["06-01", -51610, "세모쇄", "확인 중"], ["06-02", -48010, "세모쇄", "확인 중"], ["06-04", 51610, "세모쇄 (6/1 결제 취소)", "취소"], ["07-01", -160000, "네이버페이", "확인 중"], ["07-01", -265000, "네이버페이", "확인 중"], ["07-04", -8200, "쿠팡", "확인 중"], ["07-07", -5300, "알파 서울대역점", "확인 중"], ["07-08", -10260, "쿠팡", "확인 중"], ["08-03", -160000, "네이버페이", "확인 중"], ["08-05", 10260, "7/8 쿠팡 결제분 환급", "환급"], ["08-07", -307790, "롯데마트 월드타워점", "MT"], ["08-08", -209970, "인제 하나로마트", "MT"], ["08-08", -38310, "인제 하나로마트", "MT"], ["08-12", -55550, "이희준 (기름값, 장보기)", "MT"], ["08-12", -50000, "홍찬기 (기름값)", "MT"], ["08-12", -50000, "남수정 (기름값)", "MT"], ["08-12", -50000, "이재아 (기름값)", "MT"], ["08-12", -120000, "홍찬기", "확인 중"]], "donations": [["04-20", 50000, "이재아 선생님 (회식 찬조)"], ["06-30", 200000, "이름 없음"], ["08-07", 30000, "반주자 선생님"]], "notes": {}}, "2027": {"label": "2027", "rows": {"dues": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "donation": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "mt": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "etc": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "unk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "exp": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "carry": [172390, null, null, null, null, null, null, null, null, null, null, null], "bal": [null, null, null, null, null, null, null, null, null, null, null, null]}, "members": [["홍찬기", [null, null, null, null, null, null, null, null, null, null, null, null]], ["장상은", [null, null, null, null, null, null, null, null, null, null, null, null]], ["남수정", [null, null, null, null, null, null, null, null, null, null, null, null]], ["박선주", [null, null, null, null, null, null, null, null, null, null, null, null]], ["황정혁", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이희준", [null, null, null, null, null, null, null, null, null, null, null, null]], ["신규섭", [null, null, null, null, null, null, null, null, null, null, null, null]], ["김희은", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이지원", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이영준", [null, null, null, null, null, null, null, null, null, null, null, null]]], "expenses": [], "donations": [], "notes": {}}}, "current": "2026", "roster": [["김희은", "엘리사벳", "01-04"], ["최선미", "마르티나", "01-30"], ["이재아", "지그프리드", "02-15"], ["이희준", "제노", "04-12"], ["장상은", "요안나 잔다크", "05-30"], ["강영수", "안토니오", "06-13"], ["이영준", "베드로", "06-29"], ["홍찬기", "바오로", "06-29"], ["황정혁", "베드로", "06-29"], ["이지원", "크리스티나", "07-24"], ["박선주", "글라라", "08-11"], ["남수정", "엘리사벳", "09-23"], ["신규섭", "프란치스코", "10-04"]]}</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('data').textContent);
@@ -145,6 +151,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const won=n=>n==null?'–':(n<0?'−':'')+Math.abs(n).toLocaleString('ko-KR');
 const md=s=>{const[m,d]=s.split('-');return (+m)+'/'+(+d)};
 const years=Object.keys(D.years);
+const TABS=[...years,'roster'];
+const tlabel=k=>k==='roster'?'단원 명단':k;
 const last=y=>{let i=-1;D.years[y].rows.bal.forEach((v,k)=>{if(v!=null)i=k});return i};
 let Y=D.current,M=Math.max(0,last(Y));
 const F=new Set(['납부','면제']);
@@ -160,19 +168,33 @@ function placeBar(){
 addEventListener('resize',()=>{const b=document.querySelector('.pills .bar');if(b){b.classList.add('jump');placeBar()}});
 function slide(dir){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const ns=[document.querySelector('.hero'),document.querySelector('section.wrap'),document.querySelector('main.wrap')].filter(Boolean);
+  const ns=[document.querySelector('.hero'),...[...document.querySelectorAll('section.wrap,main.wrap')].filter(n=>!n.hidden)].filter(Boolean);
   ns.forEach((n,i)=>{try{n.animate([{transform:'translateX('+(dir*44)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:i*45,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'})}catch(e){}});
 }
 
+function renderRoster(up){
+  document.querySelector('section[aria-label]').hidden=true;
+  document.getElementById('main').hidden=true;
+  document.getElementById('rmain').hidden=false;
+  const R=D.roster||[];
+  document.getElementById('printhead').textContent=`삐에뜨로 성가대 단원 명단 · 업데이트 ${up}`;
+  document.getElementById('h1').innerHTML=`<span class="num">${R.length}</span>명<br><b>단원 명단</b>`;
+  document.getElementById('rn').textContent=R.length?`${R.length}명`:'';
+  document.getElementById('roster').innerHTML=R.length?`<ul class="rows">${R.map(([n,b,d])=>`<li><span class="k"><span class="d num">${md(d)}</span><span>${esc(n)}</span></span><span>${esc(b)}</span></li>`).join('')}</ul>`:'<p class="empty">아직 정리 전이에요.</p>';
+}
 function render(){
-  const y=D.years[Y],r=y.rows,li=last(Y),has=M<=li,bal=has?r.bal[M]:null;
   const up=D.updated.split('-').map(Number).join('. ')+'.';
   if(!document.querySelector('.pills')){
-    document.getElementById('menu').innerHTML=`<div class="pills">`+years.map(k=>`<a href="#m${k}-${Math.max(0,last(k))+1}">${esc(k)}</a>`).join('')+`<span class="bar jump"></span></div><div class="right"><span class="meta">업데이트 ${esc(up)}</span><button id="pdf"${PDF?' class="on"':''}>PDF 저장</button></div>`;
+    document.getElementById('menu').innerHTML=`<div class="pills">`+TABS.map(k=>`<a href="${k==='roster'?'#roster':`#m${k}-${Math.max(0,last(k))+1}`}">${esc(tlabel(k))}</a>`).join('')+`<span class="bar jump"></span></div><div class="right"><span class="meta">업데이트 ${esc(up)}</span><button id="pdf"${PDF?' class="on"':''}>PDF 저장</button></div>`;
     const pb=document.getElementById('pdf');if(pb)pb.addEventListener('click',savePdf);
   }
-  document.querySelectorAll('.pills a').forEach((a,i)=>a.setAttribute('aria-current',String(years[i]===Y)));
+  document.querySelectorAll('.pills a').forEach((a,i)=>a.setAttribute('aria-current',String(TABS[i]===Y)));
   placeBar();
+  if(Y==='roster'){renderRoster(up);afterRender();return}
+  document.querySelector('section[aria-label]').hidden=false;
+  document.getElementById('main').hidden=false;
+  document.getElementById('rmain').hidden=true;
+  const y=D.years[Y],r=y.rows,li=last(Y),has=M<=li,bal=has?r.bal[M]:null;
   document.getElementById('printhead').textContent=`삐에뜨로 성가대 회비 결산 · ${Y}년 ${M+1}월 · 업데이트 ${up}`;
   document.getElementById('h1').innerHTML=has?`<span class="num">${M+1}</span>월<br><b>잔액 <span class="num">${won(bal)}<span class="w">원</span></span></b>`:`<span class="num">${M+1}</span>월<br><b>아직 정리 전이에요</b>`;
   document.getElementById('months').innerHTML=Array.from({length:12},(_,i)=>`<button data-i="${i}" aria-current="${i===M}" aria-label="${i+1}월"><span class="num">${i+1}<span class="mo">월</span></span></button>`).join('');
@@ -204,7 +226,10 @@ function render(){
   duesEl.classList.toggle('bare',!duesHas);
   duesEl.innerHTML=duesHas?shown.map(([nm,s])=>`<span class="chip ${cls[s[M]]??''}">${esc(nm)}${s[M]==='환불'?'<span class="lab">환불</span>':''}</span>`).join(''):(mem.length?'<p class="empty">아래에서 보고 싶은 항목을 눌러 주세요.</p>':'<p class="empty">아직 체크 전이에요.</p>');
   draw();
-  if(shownY!==null&&shownY!==Y)slide(years.indexOf(Y)>years.indexOf(shownY)?1:-1);
+  afterRender();
+}
+function afterRender(){
+  if(shownY!==null&&shownY!==Y)slide(TABS.indexOf(Y)>TABS.indexOf(shownY)?1:-1);
   shownY=Y;
 }
 
@@ -226,7 +251,7 @@ async function savePdf(){
     const PW=210,MG=12,iw=PW-MG*2,ih=Math.max(1,iw*canvas.height/canvas.width),PH=ih+MG*2;
     const pdf=new window.jspdf.jsPDF({unit:'mm',format:[PW,PH],orientation:'p',compress:true});
     pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',MG,MG,iw,ih);
-    const name=`삐에뜨로 성가대 회비 ${Y}년 ${M+1}월.pdf`,blob=pdf.output('blob');
+    const name=Y==='roster'?'삐에뜨로 성가대 단원 명단.pdf':`삐에뜨로 성가대 회비 ${Y}년 ${M+1}월.pdf`,blob=pdf.output('blob');
     if(DL){await DL.save({filename:name,data:blob})}
     else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
     btn.textContent='저장했어요';setTimeout(()=>{btn.textContent=was},2200);
@@ -238,6 +263,7 @@ async function savePdf(){
 }
 const svg=document.getElementById('svg'),fig=document.getElementById('fig');
 function draw(){
+  if(!D.years[Y])return;
   const r=D.years[Y].rows,W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const vals=r.bal,peak=Math.max(...vals.filter(v=>v!=null),r.carry[0]||0,1);
   let step=1e4;for(const m of [1e4,2e4,5e4,1e5,2e5,5e5,1e6]){step=m;if(peak/m<=4.5)break}
@@ -259,7 +285,7 @@ function draw(){
 }
 new ResizeObserver(draw).observe(fig);
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'&&M>0)go(Y,M-1);if(e.key==='ArrowRight'&&M<11)go(Y,M+1)});
-const fromHash=()=>{const m=location.hash.match(/^#m(\d{4})-(\d{1,2})$/);if(m&&D.years[m[1]]){Y=m[1];M=Math.min(11,Math.max(0,+m[2]-1))}render()};
+const fromHash=()=>{if(location.hash==='#roster'){Y='roster'}else{const m=location.hash.match(/^#m(\d{4})-(\d{1,2})$/);if(m&&D.years[m[1]]){Y=m[1];M=Math.min(11,Math.max(0,+m[2]-1))}else if(Y==='roster')Y=years[years.length-1]}render()};
 window.addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
