@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Google Sans F
 .printhead{display:none}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,18px)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.num .w{font-variant-numeric:normal;font-feature-settings:normal}
 .lab{font-size:12px;line-height:1.4;color:var(--g1)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -41,6 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 #pdf[disabled]{color:var(--g2);border-color:var(--g3);cursor:default}
 .shot #pdf,.shot main.wrap+div{display:none!important}
 .shot body{width:1280px}
+.shot .num{font-variant-numeric:normal}
 .hero{padding:clamp(56px,10vw,120px) 0 clamp(14px,2vw,22px)}
 .hero h1{margin:0;font-size:clamp(34px,6.4vw,76px);line-height:1.08;font-weight:300;letter-spacing:0;text-wrap:balance}
 .hero h1 b{font-weight:700}
@@ -172,22 +174,22 @@ function render(){
   document.querySelectorAll('.pills a').forEach((a,i)=>a.setAttribute('aria-current',String(years[i]===Y)));
   placeBar();
   document.getElementById('printhead').textContent=`삐에뜨로 성가대 회비 결산 · ${Y}년 ${M+1}월 · 업데이트 ${up}`;
-  document.getElementById('h1').innerHTML=has?`<span class="num">${M+1}</span>월<br><b>잔액 <span class="num">${won(bal)}</span>원</b>`:`<span class="num">${M+1}</span>월<br><b>아직 정리 전이에요</b>`;
+  document.getElementById('h1').innerHTML=has?`<span class="num">${M+1}</span>월<br><b>잔액 <span class="num">${won(bal)}<span class="w">원</span></span></b>`:`<span class="num">${M+1}</span>월<br><b>아직 정리 전이에요</b>`;
   document.getElementById('months').innerHTML=Array.from({length:12},(_,i)=>`<button data-i="${i}" aria-current="${i===M}" aria-label="${i+1}월"><span class="num">${i+1}<span class="mo">월</span></span></button>`).join('');
   document.querySelectorAll('#months button').forEach(b=>b.addEventListener('click',()=>go(Y,+b.dataset.i)));
 
   const v=k=>r[k][M]||0;
   const L=[['','전월 이월',r.carry[M]],['+','회비',v('dues')],['+','찬조',v('donation')],['+','MT, 행사비',v('mt')],['+','기타 (이자 등)',v('etc')],['+','확인 중인 입금',v('unk')],['−','지출',-v('exp')]];
-  document.getElementById('ledger').innerHTML=has?L.map(([o,k,a])=>`<li class="${a?'':'dim'}${o?' ind':''}"><span class="k">${o?o+' ':''}${k}</span><span class="num">${won(a)}원</span></li>`).join('')+`<li class="sum"><span class="k">월말 잔액</span><span class="num">${won(bal)}원</span></li>`:'<li class="none"><span class="k">아직 정리 전이에요</span><span></span></li>';
+  document.getElementById('ledger').innerHTML=has?L.map(([o,k,a])=>`<li class="${a?'':'dim'}${o?' ind':''}"><span class="k">${o?o+' ':''}${k}</span><span class="num">${won(a)}<span class="w">원</span></span></li>`).join('')+`<li class="sum"><span class="k">월말 잔액</span><span class="num">${won(bal)}<span class="w">원</span></span></li>`:'<li class="none"><span class="k">아직 정리 전이에요</span><span></span></li>';
 
   const key=String(M+1).padStart(2,'0')+'-';
   const ex=y.expenses.filter(e=>e[0].startsWith(key));
   document.getElementById('expn').textContent=ex.length?`${ex.length}건`:'';
-  document.getElementById('exp').innerHTML=ex.length?`<ul class="rows">${ex.map(([d,a,l,c])=>`<li><span class="k"><span class="d num">${md(d)}</span><span>${esc(l)}</span>${c?`<span class="tag${c==='확인 중'?' on':''}">${esc(c)}</span>`:''}</span><span class="num">${won(a)}원</span></li>`).join('')}<li class="sum"><span class="k">합계</span><span class="num">${won(ex.reduce((s,e)=>s+e[1],0))}원</span></li></ul>`:'<p class="empty">이 달은 지출이 없어요.</p>';
+  document.getElementById('exp').innerHTML=ex.length?`<ul class="rows">${ex.map(([d,a,l,c])=>`<li><span class="k"><span class="d num">${md(d)}</span><span>${esc(l)}</span>${c?`<span class="tag${c==='확인 중'?' on':''}">${esc(c)}</span>`:''}</span><span class="num">${won(a)}<span class="w">원</span></span></li>`).join('')}<li class="sum"><span class="k">합계</span><span class="num">${won(ex.reduce((s,e)=>s+e[1],0))}<span class="w">원</span></span></li></ul>`:'<p class="empty">이 달은 지출이 없어요.</p>';
 
   const dn=y.donations.filter(e=>e[0].startsWith(key));
   document.getElementById('donn').textContent=dn.length?`${dn.length}건`:'';
-  document.getElementById('don').innerHTML=dn.length?`<ul class="rows">${dn.map(([d,a,l])=>`<li><span class="k"><span class="d num">${md(d)}</span><span>${esc(l)}</span></span><span class="num">${won(a)}</span></li>`).join('')}</ul>`:'<p class="empty">이 달은 찬조가 없어요.</p>';
+  document.getElementById('don').innerHTML=dn.length?`<ul class="rows">${dn.map(([d,a,l])=>`<li><span class="k"><span class="d num">${md(d)}</span><span>${esc(l)}</span></span><span class="num">${won(a)}<span class="w">원</span></span></li>`).join('')}</ul>`:'<p class="empty">이 달은 찬조가 없어요.</p>';
 
   const ord={'납부':0,'미납':1,'제외':2,'환불':3};
   const grp=v=>v==='납부'?'납부':v==='미납'?'미납':'면제';
