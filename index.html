@@ -28,25 +28,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 <body>
 
 <style>
+.band{display:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.4;text-align:center;padding:8px 16px}
 .menu{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:20px}
 .pills{display:flex;gap:26px;position:relative}
 .pills .bar{position:absolute;bottom:0;left:0;height:3px;background:var(--ink);pointer-events:none;transition:transform .34s cubic-bezier(.22,.61,.36,1),width .34s cubic-bezier(.22,.61,.36,1)}
 .pills .bar.jump{transition:none}
 .pills a{position:relative;padding:8px 2px 12px;font-size:17px;color:var(--g1);text-decoration:none;min-height:40px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
 .pills a[aria-current=true]{color:var(--ink);font-weight:600}
-.menu .right{display:flex;align-items:center;gap:14px;padding-bottom:10px}
+.menu .right{display:flex;align-items:center;gap:14px;padding-bottom:5px}
 .menu .meta{font-size:12px;color:var(--g1);text-align:right}
 #pdf{all:unset;cursor:pointer;font-size:15px;line-height:1.2;border:1px solid var(--ink);border-radius:999px;padding:5px 16px;min-height:30px;display:none;align-items:center;white-space:nowrap;transition:background .18s ease,color .18s ease}
 #pdf:hover:not([disabled]){background:var(--ink);color:#fff}
 #pdf.on{display:inline-flex}
 #pdf[disabled]{color:var(--g2);border-color:var(--g3);cursor:default}
-.shot #pdf,.shot main.wrap+div{display:none!important}
+.shot #pdf,.shot main.wrap+div,.shot .band{display:none!important}
 .shot body{width:1280px}
 .shot .num{font-variant-numeric:normal}
 .hero{padding:clamp(56px,10vw,120px) 0 clamp(14px,2vw,22px)}
 .hero h1{margin:0;font-size:clamp(34px,6.4vw,76px);line-height:1.08;font-weight:300;letter-spacing:0;text-wrap:balance}
 .hero h1 b{font-weight:700}
 </style>
+<div class="band" id="band"></div>
 <header class="wrap">
   <nav class="menu" id="menu" aria-label="연도"></nav>
   <div class="printhead" id="printhead"></div>
@@ -61,7 +63,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .months button[aria-current=true]{color:var(--ink);font-weight:600}
 .months button:disabled{color:var(--g2);cursor:default}
 .fig{position:relative;height:clamp(190px,27vw,300px);margin:0}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:600px){.months button{font-size:12px}.months button[aria-current=true]{text-decoration:underline;text-underline-offset:4px}.mo{display:none}}
+@media(max-width:600px){.band{display:block}.menu .meta{display:none}.menu{padding-top:16px}.menu .right{padding-bottom:4px}.pills{gap:16px}.months button{font-size:12px}.months button[aria-current=true]{text-decoration:underline;text-underline-offset:4px}.mo{display:none}}
 </style>
 <section class="wrap" aria-label="달 고르기">
   <div class="fig" id="fig"><svg id="svg" role="img" aria-label="달별 월말 잔액"></svg></div>
@@ -128,6 +130,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 </style>
 
 <style>
+@media(max-width:760px){.rows,.dues,.empty{border-top-color:var(--g3)}
+.empty{border-bottom-color:var(--ink)}}
 @media print{@page{size:A4;margin:12mm}
 .menu,.months{display:none}
 .printhead{display:block;font-size:12px;color:var(--g1);padding-top:2px}
@@ -187,6 +191,7 @@ function render(){
   if(!document.querySelector('.pills')){
     document.getElementById('menu').innerHTML=`<div class="pills">`+TABS.map(k=>`<a href="${k==='roster'?'#roster':`#m${k}-${Math.max(0,last(k))+1}`}">${esc(tlabel(k))}</a>`).join('')+`<span class="bar jump"></span></div><div class="right"><span class="meta">업데이트 ${esc(up)}</span><button id="pdf"${PDF?' class="on"':''}>PDF 저장</button></div>`;
     const pb=document.getElementById('pdf');if(pb)pb.addEventListener('click',savePdf);
+    document.getElementById('band').textContent=`업데이트 ${up}`;
   }
   document.querySelectorAll('.pills a').forEach((a,i)=>a.setAttribute('aria-current',String(TABS[i]===Y)));
   placeBar();
