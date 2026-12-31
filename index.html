@@ -13,7 +13,7 @@
    PICTURE: 12개월 잔액 막대. 테두리가 먼저 서고 색이 차오름. 고른 달만 산호, 연두, 연보라, 하늘색(--b1~--b4), 나머지는 회색 한 가지. 막대는 위 모서리만 둥글다. 눈금선 없이 막대 위에 금액을 만 원 단위로 적는다
    COLOUR: 주인공은 고른 달 막대 하나다. 하늘(--sky)은 페이지 맨 위 --sky-h 안에서만 아주 옅게 비친다. 페이지는 회색(--gray), 카드는 흰색(--shell)이고 글자색 --ink, --ink2, --ink3. 메뉴, 로고, PDF 버튼의 노을색은 올리거나 켜질 때만 잠깐 보인다. 색은 :root에만 적는다
    LAYOUT: 업데이트 띠 → 메뉴 → 달과 잔액 한 줄, 지난달 비교 → 묶음 다섯(그래프, 이달 결산, 지출 내역, 찬조, 회비 납부). 묶음은 모두 한 모양이다. 제목과 건수는 카드 밖에, 카드 안에는 목록만 둔다. 그래프는 위의 잔액 줄이 제목 노릇을 해서 따로 적지 않는다. 그래도 잔액 묶음과 그래프 사이는 다른 묶음만큼 띄운다. 단원 명단도 묶음 하나(축일). 업데이트 날짜는 맨 위 어두운 띠에만 적는다
-   GRID: 세 칸(--g 간격). 그래프가 두 칸, 나머지는 한 칸씩. 1100px부터는 두 칸, 휴대폰은 한 칸. 로고, 달, 제목의 왼쪽과 PDF 버튼의 오른쪽이 --edge에 한 줄로 서고, 카드는 거기서 --out(4px)만 바깥으로 나온다. --wide보다 넓으면 가운데로 모은다.
+   GRID: 세 칸(--g 간격). 그래프가 두 칸, 나머지는 한 칸씩. 1100px부터는 두 칸, 휴대폰은 한 칸. 로고, 달, 제목의 왼쪽과 PDF 버튼의 오른쪽이 --edge에 한 줄로 서고, 카드는 거기서 --out(4px, 휴대폰은 2px)만 바깥으로 나온다. --wide보다 넓으면 가운데로 모은다.
    간격은 눈에 보이는 글자에서 재서 세 가지다. 제목과 그 카드 16, 카드 안쪽 여백 28(--in, 위아래와 양옆 모두), 다른 묶음 사이 48. 태블릿은 카드 안쪽만 20, 휴대폰은 16, 16, 40. 제목 줄과 목록 줄은 모두 높이가 --row로 같다. 줄이 높으면 줄 안의 빈자리만큼 카드 위아래 여백을 빼서, 첫 줄 글자는 어느 카드에서나 같은 높이에서 시작한다. 아랫줄 카드(지출 내역, 찬조, 회비 납부)는 줄이 몇 개 없어서 한 줄을 --row2로 넉넉하게 쓰고, 높이는 --low(넉넉한 세 줄)부터 --cap(이달 결산 높이)까지다. 넘치면 카드 안에서 스크롤한다. 달 알약과 명단 제목은 시작점(--head)이 같다.
    맨 위 띠는 40px(휴대폰 32px), 메뉴 줄은 80px(휴대폰 72px, 메뉴는 아래 탭바 64px), 메뉴 글자는 24px씩 띄워 한 묶음으로 두고, 로고와는 그 두 배쯤 떨어뜨린다. PDF 버튼은 달 알약과 높이(--ph)가 같고, 글자(--pt)는 --w3, 좌우 여백은 --px. 화살표는 글자 크기를 따라간다. 회비 낸 사람은 언제나 세 명씩 한 줄
    칸, 순서, 항목은 처음 만든 표 그대로 둔다. 이달 결산은 이월에 더하고 빼서 잔액으로 끝나고, 누가 냈고 어디에 썼는지는 아래 칸에 따로 적는다
@@ -38,7 +38,7 @@
 --strip:40px;--bar-h:80px;--nav-h:calc(var(--strip) + var(--bar-h));--out:4px;--m:max(44px,env(safe-area-inset-left),env(safe-area-inset-right));--edge:calc(var(--m) + var(--out));--in:28px;--far:40px;--head:var(--s3);--ph:44px;--pt:17px;--px:22px;--lm:36px;--lw:20px;--lg:9px;--row:44px;--row2:72px;--low:calc(var(--row2)*3);--cap:calc(var(--row)*8 + (var(--in) - (var(--row) - 16px)/2)*2);--g:var(--s3);--wide:1440px;--gut:clamp(6px,1.6vw,24px)}
 @media(max-height:760px){:root{--s4:40px}}
 @media(max-width:1100px){:root{--in:20px}}
-@media(max-width:760px){:root{--strip:32px;--sky-y:var(--strip);--bar-h:72px;--tab-h:64px;--px:16px;--t1:clamp(28px,9vw,36px);--t2:20px;--t3:17px;--g:var(--s2);--m:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--in:16px;--far:32px}}
+@media(max-width:760px){:root{--strip:32px;--sky-y:var(--strip);--bar-h:72px;--tab-h:64px;--px:16px;--t1:clamp(28px,9vw,36px);--t2:20px;--t3:17px;--g:var(--s2);--out:2px;--m:max(22px,env(safe-area-inset-left),env(safe-area-inset-right));--in:16px;--far:32px}}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--sky),var(--page)}
 body{margin:0;color:var(--ink);font:var(--w2) var(--t3)/var(--lh) var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
