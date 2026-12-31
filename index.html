@@ -6,22 +6,22 @@
 <title>삐에뜨로 성가대 회비</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#14171c">
 <style>
 /* IDEA: 한 달에 한 장 넘기는 결산 카탈로그
    PICTURE: 12개월 잔액 막대. 테두리가 먼저 서고 색이 차오름. 고른 달만 산호, 연두, 연보라, 하늘색(--b1~--b4), 나머지는 회색 한 가지. 막대는 위 모서리만 둥글다. 눈금선 없이 막대 위에 금액을 만 원 단위로 적는다
-   COLOUR: 주인공은 고른 달 막대 하나다. 하늘(--sky)은 맨 위 --sky-h 안에서만 아주 옅게 비치고(넓은 화면은 그래프 판, 휴대폰은 페이지), 나머지는 회색(--gray)과 흰색(--shell)에 글자색 --ink, --ink2, --ink3. 메뉴, 로고, PDF 버튼의 노을색은 올리거나 켜질 때만 잠깐 보인다. 색은 :root에만 적는다
-   LAYOUT: 업데이트 띠 → 메뉴 → 왼쪽 판(달, 잔액, 막대), 오른쪽은 판 없이 흰 바탕에 내역(이달 결산, 지출 내역, 찬조, 회비 납부). 왼쪽 판은 화면 높이에 고정되고 내역이 길면 오른쪽만 넘어간다. 1100px부터는 위아래로 쌓는다. 휴대폰은 회색 배경에 잔액과 그래프를 바로 놓고, 내역 네 묶음과 명단만 흰 카드에 담는다. 단원 명단은 큰 제목 없이 바로 목록. 업데이트 날짜는 맨 위 어두운 띠에만 적는다
-   GRID: 왼쪽 두 칸, 오른쪽 한 칸. 바깥선은 화면 끝에서 --m. 판, 내역 금액, PDF 버튼이 모두 여기에 맞는다. 로고는 판 모서리가 둥글어서 4px 안으로 들이고, 휴대폰에서는 판이 없으니 잔액과 같은 --edge에 세운다. 판 안에 있는 것(달, 잔액, 막대)만 --in만큼 더 들어간 --edge에서 시작한다. 1728px보다 넓으면 가운데로 모은다.
-   세로 간격은 --s1~--s5만 쓴다. 내역은 모든 줄이 40px(글줄 24 + 위아래 8). 달 알약과 첫 내역 제목은 높이(--ph)와 시작점(--head)이 같다.
-   맨 위 띠는 40px(휴대폰 32px), 메뉴 줄은 80px(휴대폰 72px, 메뉴는 아래 탭바 64px), 메뉴 글자는 24px씩 띄워 한 묶음으로 두고, 로고와는 그 두 배쯤 떨어뜨린다. PDF 버튼은 달 알약과 높이(--ph)가 같고, 글자(--pt)는 --w3, 좌우 여백은 --px. 화살표는 글자 크기를 따라간다. 제목 묶음은 알약 24 잔액 40 막대. 회비 낸 사람은 언제나 세 명씩 한 줄
-   칸, 순서, 문구는 처음 만든 표 그대로 둔다. 이달 결산은 이월에 더하고 빼서 잔액으로 끝나고, 누가 냈고 어디에 썼는지는 아래 칸에 따로 적는다
-   TYPE: 크기는 네 가지. 잔액 --t1, 달과 내역 제목과 합계 --t2, 읽는 글자 --t3, 날짜와 작은 글자 --t4. 잔액, 달, 내역 제목, 합계는 --fd에 --w3, 내역 금액은 --fd에 --w2, 월말 잔액과 합계 줄은 --w3, 나머지는 --fb
-   SHAPE: 판 --r1, 달 고르는 창은 --r2에 안쪽 버튼 --r1. 달과 PDF 버튼은 알약. 진한 선은 내역 제목 아래와 합계 줄 위, 옅은 선은 내역 줄 사이 */
+   COLOUR: 주인공은 고른 달 막대 하나다. 하늘(--sky)은 페이지 맨 위 --sky-h 안에서만 아주 옅게 비친다. 페이지는 회색(--gray), 카드는 흰색(--shell)이고 글자색 --ink, --ink2, --ink3. 메뉴, 로고, PDF 버튼의 노을색은 올리거나 켜질 때만 잠깐 보인다. 색은 :root에만 적는다
+   LAYOUT: 업데이트 띠 → 메뉴 → 달, 잔액, 지난달 비교 → 묶음 다섯(월말 잔액 그래프, 이달 결산, 지출 내역, 찬조, 회비 납부). 묶음은 모두 한 모양이다. 제목과 건수는 카드 밖에, 카드 안에는 목록만 둔다. 단원 명단도 묶음 하나(축일). 업데이트 날짜는 맨 위 어두운 띠에만 적는다
+   GRID: 세 칸(--g 간격). 그래프가 두 칸, 나머지는 한 칸씩. 1100px부터는 두 칸, 휴대폰은 한 칸. 카드는 화면 끝에서 --m, 글자는 모두 거기서 --in만큼 들어간 --edge에 선다. 로고, 달, 잔액, 제목, 목록의 왼쪽과 PDF 버튼, 금액의 오른쪽이 한 줄이다. --wide보다 넓으면 가운데로 모은다.
+   세로 간격은 --s1~--s4만 쓴다. 제목 줄과 목록 줄은 모두 높이가 --row로 같다. 아랫줄 카드(지출 내역, 찬조, 회비 납부)는 줄이 몇 개 없어서 한 줄을 --row2로 넉넉하게 쓰고, 높이는 --low(넉넉한 세 줄)부터 --cap(이달 결산 높이)까지다. 넘치면 카드 안에서 스크롤한다. 달 알약과 명단 제목은 시작점(--head)이 같다.
+   맨 위 띠는 40px(휴대폰 32px), 메뉴 줄은 80px(휴대폰 72px, 메뉴는 아래 탭바 64px), 메뉴 글자는 24px씩 띄워 한 묶음으로 두고, 로고와는 그 두 배쯤 떨어뜨린다. PDF 버튼은 달 알약과 높이(--ph)가 같고, 글자(--pt)는 --w3, 좌우 여백은 --px. 화살표는 글자 크기를 따라간다. 회비 낸 사람은 언제나 세 명씩 한 줄
+   칸, 순서, 항목은 처음 만든 표 그대로 둔다. 이달 결산은 이월에 더하고 빼서 잔액으로 끝나고, 누가 냈고 어디에 썼는지는 아래 칸에 따로 적는다
+   TYPE: 크기는 네 가지. 잔액 --t1, 달과 제목과 건수 --t2, 읽는 글자는 날짜까지 모두 --t3, 막대 위 숫자와 띠와 탭바만 --t4. 휴대폰은 크기 넷을 따로 둔다(잔액은 키우고 제목과 본문은 줄여서 잔액이 먼저 보이게). 잔액, 달, 제목, 합계 줄은 --w3, 나머지는 --w2이고, 휴대폰은 읽는 글자를 --w1로 낮추고 금액만 --w2. 이름은 왼쪽, 값은 오른쪽 끝에 세우고, 날짜와 건수와 0원은 --ink3로 물러난다
+   SHAPE: 카드 --r1, 달 고르는 창은 --r2에 안쪽 버튼 --r1. 달과 PDF 버튼은 알약. 줄 사이는 옅은 선 하나, 합계 줄 위만 진한 선 */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
 /* 색: 바탕 → 글자 → 선 → 막대 → 올렸을 때. 이 아래에는 색을 직접 적지 않는다 */
---shell:#fff;--gray:#eceef2;--page:var(--shell);--bg:var(--gray);--pick:rgba(18,24,36,.08);--scrim:rgba(18,24,36,.4);--shadow:0 16px 40px rgba(18,24,36,.18);
+--shell:#fff;--gray:#eceef2;--page:var(--gray);--bg:var(--shell);--pick:rgba(18,24,36,.08);--scrim:rgba(18,24,36,.4);--shadow:0 16px 40px rgba(18,24,36,.18);
 --ink:#14171c;--ink2:#363c46;--ink3:#5d6572;--line:rgba(18,24,36,.14);--ring:rgba(18,24,36,.24);
 --bar:#cfd2d8;--b1:#f7a07c;--b2:#e8f07c;--b3:#cdbdf3;--b4:#8cc6ea;
 --sky-h:150px;--sky-y:0px;--sky:linear-gradient(180deg,rgba(172,201,236,.24),rgba(172,201,236,.13) 35%,rgba(172,201,236,.04) 70%,rgba(172,201,236,0)) 0 var(--sky-y)/100% var(--sky-h) no-repeat;
@@ -29,25 +29,23 @@
 --flow:linear-gradient(90deg,var(--n1),var(--n2) 23%,var(--n3) 37%,var(--n4) 46% 54%,var(--n3) 63%,var(--n2) 77%,var(--n1));
 --flow-text:linear-gradient(90deg,var(--m1),var(--m2) 23%,var(--m3) 37%,var(--m4) 46% 54%,var(--m3) 63%,var(--m2) 77%,var(--m1));
 --swoosh:linear-gradient(90deg,transparent,var(--m1) 22%,var(--m2) 45%,var(--m3) 65%,var(--m4) 80%,transparent);
-/* 글꼴: 본문 --fb, 큰 숫자와 합계 --fd. 크기 넷, 굵기 셋 */
---fb:"Host Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif;--fd:"Geist","Pretendard Variable",Pretendard,system-ui,sans-serif;
---t1:clamp(32px,10vw,72px);--t2:24px;--t3:18px;--t4:14px;
+/* 글꼴: 영문과 숫자는 로고와 같은 Onest, 한글은 Pretendard. --fd는 큰 숫자와 합계 자리. 크기 넷, 굵기 셋. 숫자는 폭을 억지로 맞추지 않는다(맞추면 1 옆이 벌어진다) */
+--fb:"Onest","Pretendard Variable",Pretendard,system-ui,sans-serif;--fd:var(--fb);
+--t1:48px;--t2:24px;--t3:18px;--t4:14px;
 --w1:400;--w2:500;--w3:600;--lh:24px;--lh-title:1.1;--ls-title:-.025em;
-/* 간격과 모서리. --strip은 맨 위 띠 높이, --bar-h는 메뉴 높이, --nav-h는 둘을 합친 높이, --tab-h는 휴대폰 탭바 높이, --fab은 휴대폰에서 떠 있는 PDF 버튼 크기, --pt와 --px는 PDF 버튼의 글자 크기와 좌우 여백, --lm은 로고 표식, --lw는 로고 글자 높이, --lg는 그 사이 */
---s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--r1:16px;--r2:24px;
---strip:40px;--bar-h:80px;--nav-h:calc(var(--strip) + var(--bar-h));--m:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));--in:24px;--edge:calc(var(--m) + var(--in));--head:var(--s3);--ph:44px;--pt:17px;--px:22px;--lm:36px;--lw:24px;--lg:10px;--gut:clamp(6px,1.6vw,24px)}
-@media(max-height:760px){:root{--s4:24px;--s5:40px}}
-@media(max-width:760px){:root{--strip:32px;--sky-y:var(--strip);--bar-h:72px;--tab-h:64px;--fab:48px;--m:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--in:12px}}
-/* 휴대폰은 거꾸로: 회색이 페이지 바탕이 되고 내역 카드가 흰색이 된다 */
-@media screen and (max-width:760px){:root{--page:var(--gray);--bg:var(--shell)}}
+/* 간격과 모서리. --strip은 맨 위 띠 높이, --bar-h는 메뉴 높이, --nav-h는 둘을 합친 높이, --tab-h는 휴대폰 탭바 높이, --pt와 --px는 PDF 버튼의 글자 크기와 좌우 여백, --lm은 로고 표식, --lw는 로고 글자 높이, --lg는 그 사이, --row는 제목과 목록 한 줄의 높이, --row2는 아랫줄 카드의 넉넉한 한 줄, --low와 --cap은 그 카드의 가장 낮은 높이와 가장 높은 높이, --g는 카드 사이, --wide는 가장 넓은 폭 */
+--s1:8px;--s2:16px;--s3:24px;--s4:64px;--r1:16px;--r2:24px;
+--strip:40px;--bar-h:80px;--nav-h:calc(var(--strip) + var(--bar-h));--m:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));--in:24px;--edge:calc(var(--m) + var(--in));--head:var(--s3);--ph:44px;--pt:17px;--px:22px;--lm:36px;--lw:20px;--lg:9px;--row:44px;--row2:72px;--low:calc(var(--row2)*3 + var(--s1)*2);--cap:calc(var(--row)*8 + var(--s1)*2);--g:var(--s3);--wide:1440px;--gut:clamp(6px,1.6vw,24px)}
+@media(max-height:760px){:root{--s4:40px}}
+@media(max-width:760px){:root{--strip:32px;--sky-y:var(--strip);--bar-h:72px;--tab-h:64px;--px:16px;--t1:36px;--t2:20px;--t3:17px;--g:var(--s2);--m:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--in:12px}}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--page)}
-body{margin:0;background:var(--page);color:var(--ink);font:var(--w1) var(--t3)/var(--lh) var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{background:var(--sky),var(--page)}
+body{margin:0;color:var(--ink);font:var(--w2) var(--t3)/var(--lh) var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .printhead{display:none}
 .wrap{padding-inline:var(--m)}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.num .w{font-variant-numeric:normal;font-feature-settings:normal}
+.num{white-space:nowrap}
+@media screen and (max-width:760px){body{font-weight:var(--w1)}}
 /* 탭 키로 옮겨 다닐 때: 지금 자리를 투명한 검정(--ring) 둥근 선으로 두른다. 바탕이 비쳐서 흰 데서도 하늘 위에서도 어울린다 */
 :root :is(a,button):focus-visible,#pdf:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -59,29 +57,36 @@ body{margin:0;background:var(--page);color:var(--ink);font:var(--w1) var(--t3)/v
 /* 메뉴는 위에 붙어 있는다. 휴대폰에서는 로고만 위에 남는다 */
 html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--nav-h) + var(--s3))}
 #roster{scroll-margin-top:100vh}
-.gnb{position:sticky;top:0;z-index:10;background:var(--page)}
+.gnb{position:sticky;top:0;z-index:10}
+/* 메뉴 줄은 맨 위에서는 색 없이 흐림만 있고, 내려오면(.down) 바탕색을 옅게 깔아서 지나가는 막대 색이 얼룩처럼 번지지 않는다. 흐림을 .gnb에 바로 걸면 그 안의 탭바가 제자리를 잃어서 ::before에 건다 */
+.gnb::before{content:"";position:absolute;z-index:-1;inset:0;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.gnb::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--page);opacity:0;transition:opacity .25s ease}
+.down .gnb::after{opacity:.76}
 .shot .gnb{position:static}
 /* 맨 위 어두운 띠: 언제 업데이트했는지만 가운데에 적는다. 메뉴와 같이 위에 붙어 있는다 */
 .strip{display:flex;align-items:center;justify-content:center;height:var(--strip);background:var(--ink);color:var(--shell);font-size:var(--t4);font-weight:var(--w2);line-height:1}
-/* 로고, 메뉴는 왼쪽에 붙고 PDF 버튼만 오른쪽 끝 */
-.menu{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;height:var(--bar-h);gap:calc(var(--s2) + var(--s3));max-width:1728px;margin-inline:auto}
-/* 로고: P에서 소리가 물결처럼 퍼져 나가 둥근 네모에 닿는 모양. 겉과 가운데는 검정(--ink), 물결만 고른 달 막대와 같은 네 색(--b1~--b4). 글자와 표식의 P는 무료 폰트 Be Vietnam Pro 600 그대로다 */
-.logo{display:flex;align-items:center;gap:var(--lg);border-radius:var(--r1);position:relative;justify-self:start;padding:10px 6px;margin:-10px -6px -10px -2px;color:var(--ink)}
-.logo svg{display:block;fill:currentColor}.logo .mark{width:var(--lm);height:var(--lm)}.logo .word{height:var(--lw);width:calc(var(--lw)*2705/770)}
+/* 로고, 메뉴는 왼쪽에 붙고 PDF 버튼만 오른쪽 끝. 달 알약이 화면 밖으로 나가면(.past) 같은 달이 PDF 옆에 살짝 올라온다(#now). 휴대폰은 메뉴가 탭바로 내려가서 로고와 버튼만 남는다 */
+.menu{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;height:var(--bar-h);gap:calc(var(--s2) + var(--s3));max-width:var(--wide);margin-inline:auto}
+/* 로고: P에서 소리가 물결처럼 퍼져 나가 둥근 네모에 닿는 모양. 겉과 가운데는 검정(--ink), 물결만 고른 달 막대와 같은 네 색(--b1~--b4). 글자와 표식의 P는 무료 폰트 Onest 600이고, 글자 사이는 눈으로 보며 좁혔다. 표식의 P만 왼쪽 위와 오른쪽 아래 모서리를 같은 각도로 나란히 잘랐다 */
+.logo{display:flex;align-items:center;gap:var(--lg);border-radius:var(--r1);position:relative;justify-self:start;padding:10px 6px;margin:-10px -6px -10px calc(var(--in) - 6px);color:var(--ink)}
+.logo svg{display:block;fill:currentColor}.logo .mark{width:var(--lm);height:var(--lm)}.logo .word{height:var(--lw);width:calc(var(--lw)*2522/770)}
 /* 켜질 때 한 번: 로고 위로 노을색(--swoosh)이 왼쪽에서 오른쪽으로 지나간다. --logo는 로고 모양 그대로의 마스크 */
 .logo::after{content:"";position:absolute;inset:0 6px 0 calc(6px + var(--lm) + var(--lg));background:var(--swoosh) -100% 0/200% 100% no-repeat;-webkit-mask:var(--logo) 0 50%/auto var(--lw) no-repeat;mask:var(--logo) 0 50%/auto var(--lw) no-repeat;pointer-events:none;animation:swoosh .8s cubic-bezier(.45,.05,.55,.95) .9s backwards}
 @keyframes swoosh{from{background-position:200% 0}}
 .shot .logo::after{display:none}
-/* PDF 만드는 도구는 휴대폰 메뉴 줄의 흐린 바탕을 엉뚱한 자리에 그려서 뺀다. 휴대폰에서 저장해도 PDF는 PC 모양이라 탭바 아이콘도 뺀다 */
+/* PDF 만드는 도구는 메뉴 줄의 흐린 바탕을 엉뚱한 자리에 그려서 뺀다. 휴대폰에서 저장해도 PDF는 PC 모양이라 탭바 아이콘도 뺀다 */
 .shot .pills svg,.shot .gnb html2canvaspseudoelement{display:none!important}
 .pills{display:flex}.pills svg{display:none}
-.pills a{display:flex;align-items:center;height:44px;padding:0 calc(var(--s3)/2);white-space:nowrap;color:var(--ink3);font-weight:var(--w2);text-decoration:none;font-variant-numeric:tabular-nums}
+.pills a{display:flex;align-items:center;height:44px;padding:0 calc(var(--s3)/2);white-space:nowrap;color:var(--ink3);font-weight:var(--w2);text-decoration:none}
 .pills a{border-radius:999px}.pills a:focus-visible{outline-offset:-4px}
 .pills a[aria-current=true]{color:var(--ink)}
 /* 손가락으로 누르는 화면에서는 호버가 남아 계속 번쩍이니까, 마우스가 있을 때만. 탭바에서는 아이콘까지 투명해져서 하지 않는다 */
 @media(hover:hover) and (min-width:761px){.pills a:hover{color:transparent;background:var(--flow-text) content-box;background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:flow 1.2s linear infinite}}
 @media(prefers-reduced-motion:reduce){.pills a:hover{animation:none}}
-.menu .right{justify-self:end;min-width:max-content}
+.menu .right{justify-self:end;min-width:max-content;display:flex;gap:var(--s1);margin-right:var(--in)}
+#now{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:calc(var(--s1)/2);height:var(--ph);padding:0 14px;font-weight:var(--w3);line-height:1;white-space:nowrap;background:var(--pick);border-radius:999px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .32s cubic-bezier(.22,.61,.36,1),visibility .32s}
+#now svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.past #now{opacity:1;visibility:visible;transform:none}
 #pdf{all:unset;box-sizing:border-box;cursor:pointer;height:var(--ph);padding:0 var(--px);font-size:var(--pt);font-weight:var(--w3);line-height:1;background:var(--ink);color:var(--shell);transition:color .25s ease;border-radius:999px;display:none;align-items:center;gap:var(--s1);white-space:nowrap;position:relative;isolation:isolate}
 #pdf svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 /* 흐르는 색은 겹쳐 두고 서서히 켜고 끈다. 떼면 그 자리에 멈춘 채 사라져서 색이 튀지 않는다 */
@@ -89,45 +94,39 @@ html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--nav-h) + var(--s3))}
 @media(hover:hover){#pdf:hover{color:var(--ink)}#pdf:hover::before{opacity:1;animation-play-state:running}}
 @keyframes flow{to{background-position:-200% 0}}
 #pdf.on{display:inline-flex}
-.shot body{width:1280px;background:var(--shell)}
-.shot .num{font-variant-numeric:normal}
-/* 왼쪽은 하늘이 있는 판 하나, 오른쪽 내역은 판 없이 바탕에 바로 놓는다. 명단(.people-only)은 목록 하나뿐이다 */
-.stage{max-width:1728px;margin-inline:auto;padding:0 var(--m) var(--m);overflow-x:clip}
-.top{display:flex;flex-direction:column;border-radius:var(--r1);background:var(--sky),var(--bg)}
-.top>.wrap{padding-inline:var(--in)}
-.top>section:not([hidden]){flex:1;display:flex;flex-direction:column;padding-bottom:var(--s1)}
-.floor .wrap{padding:var(--s4) 0 var(--s5)}
-.hero{position:relative;z-index:2;padding:var(--head) 0 var(--s4)}
-@media(min-width:1101px){
-.stage:not(.people-only){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:var(--s4)}
-.stage:not(.people-only) .top{position:sticky;top:var(--nav-h);align-self:start;min-height:540px;height:calc(100vh - var(--nav-h) - var(--m));height:calc(100svh - var(--nav-h) - var(--m))}
-.stage:not(.people-only) .floor .wrap{padding:var(--head) 0 var(--s4)}}
-/* PDF는 화면 높이가 없으니까 판을 내역 길이에 맞춰 늘린다 */
-.shot .stage:not(.people-only) .top{position:static;align-self:stretch;height:auto;min-height:720px}
-.hero h1{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);margin:0;font:var(--w3) var(--t1)/var(--lh-title) var(--fd);letter-spacing:var(--ls-title);word-spacing:.08em;text-wrap:balance}
+.shot body{width:1280px;background:var(--sky),var(--page)}
+/* 세 칸 격자. 제목 줄(.hero)은 끝까지, 그래프는 두 칸, 나머지 묶음은 한 칸. 감싸는 상자들은 자리만 비켜 주고 묶음이 바로 격자에 선다 */
+.stage{max-width:var(--wide);margin-inline:auto;padding:0 var(--m) var(--s4);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.stage .wrap{padding-inline:0}
+.top,.floor,.stage main:not([hidden]){display:contents}
+.top>header{grid-column:1/-1}.chart{grid-column:span 2}
+.hero{padding:var(--head) var(--in) 0}
+.hero h1{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin:0;font:var(--w3) var(--t1)/var(--lh-title) var(--fd);letter-spacing:var(--ls-title);word-spacing:.08em;text-wrap:balance}
 .hero h1 br{display:none}
 .hero h1 b{font-weight:var(--w3)}
-.hero .num{font-variant-numeric:normal}
+/* 잔액이 지난달보다 늘었는지 줄었는지 한 줄. 정리 전인 달과 명단에서는 비어서 사라진다 */
+.say{margin:var(--s1) 0 0;color:var(--ink2)}.say:empty{display:none}
+@media screen and (max-width:760px){.hero h1{gap:calc(var(--s1)*1.5)}.say{margin-top:calc(var(--s1)/2)}}
 /* 달 알약: 옅은 검정(--pick)을 깔아서 뒤의 하늘이 비친다. 아래로 열리는 창(.picks)도 이 높이에 맞춘다 */
 .pick{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s1);height:var(--ph);padding:0 var(--s2);font-size:var(--t2);letter-spacing:0;vertical-align:top;background:var(--pick);border-radius:999px}
 .pick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .pick[aria-expanded=true] svg{transform:rotate(180deg)}
-/* 데스크톱은 달 알약 아래로 열리는 창. 두 판이 나란할 때는 왼쪽 판처럼 화면에 붙어 있는다 */
-.picks{position:absolute;z-index:20;top:calc(var(--nav-h) + var(--head) + var(--ph) + var(--s1));left:var(--edge);width:264px;padding:8px;background:var(--shell);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);animation:drop .18s ease}
-@media(min-width:1101px){.picks{position:fixed;left:calc(max(0px,50vw - 864px) + var(--edge))}}
+/* 데스크톱은 누른 알약 아래로 열리는 창. 메뉴 줄의 달(#now)에서 열면(.atnow) 그 밑에 붙어 있는다 */
+.picks{position:absolute;z-index:20;top:calc(var(--nav-h) + var(--head) + var(--ph) + var(--s1));left:calc(max(0px,50% - var(--wide)/2) + var(--edge));width:264px;padding:8px;background:var(--shell);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow);animation:drop .18s ease}
+.picks.atnow{position:fixed;top:calc(var(--nav-h) - var(--s2));left:auto;right:calc(max(0px,50% - var(--wide)/2) + var(--edge))}
 .picks[hidden],.grip,.scrim{display:none}
 .picks .list{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .picks button{all:unset;box-sizing:border-box;cursor:pointer;height:44px;border-radius:var(--r1);text-align:center}
 .picks button.dim{opacity:.5}
 .picks button:hover{background:var(--line)}
 .picks button[aria-current=true]{background:var(--ink);color:var(--shell);font-weight:var(--w2)}
-.shot .pick svg,.shot .picks,.shot .scrim{display:none!important}
+.shot .pick svg,.shot .picks,.shot .scrim,.shot #now{display:none!important}
 /* PDF에서는 누를 수 없으니까 알약 없이 글자만 */
 .shot .pick{padding:0;background:none}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 /* 휴대폰은 아래에서 올라오는 바텀시트 */
 @media(max-width:760px){
-.picks{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;margin:0;padding:0 var(--edge) calc(24px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:var(--r2) var(--r2) 0 0;animation:none;transition:transform .32s cubic-bezier(.22,.61,.36,1),display .32s allow-discrete}
+.picks,.picks.atnow{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;margin:0;padding:0 var(--edge) calc(24px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:var(--r2) var(--r2) 0 0;animation:none;transition:transform .32s cubic-bezier(.22,.61,.36,1),display .32s allow-discrete}
 .picks[hidden]{transform:translateY(100%)}
 .grip{display:block;margin:0 calc(-1*var(--edge));padding:28px 0 16px;text-align:center;font-weight:var(--w2);cursor:grab;touch-action:none;background:linear-gradient(var(--bar),var(--bar)) center 10px/40px 4px no-repeat}
 .picks .list{gap:8px}
@@ -142,19 +141,16 @@ html:has(.picks:not([hidden])){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.picks,.scrim,.toast{animation:none;transition:none}}
 /* 휴대폰: 메뉴가 화면 아래 탭바로 내려온다. 위쪽 모서리는 달 고르는 창과 같은 --r2. 인쇄 용지도 760px보다 좁아서 screen에서만 쓴다 */
 @media screen and (max-width:760px){
-body{padding-bottom:calc(var(--tab-h) + var(--fab) + var(--s2) + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(var(--tab-h) + var(--s3) + env(safe-area-inset-bottom))}
 .pills{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);height:calc(var(--tab-h) + env(safe-area-inset-bottom));padding:0 var(--s1) env(safe-area-inset-bottom);background:var(--shell);border-radius:var(--r2) var(--r2) 0 0;box-shadow:0 0 0 1px var(--line),0 var(--tab-h) 0 var(--shell)}
 .pills a{flex-direction:column;justify-content:center;gap:2px;height:100%;padding:0;font-size:var(--t4);line-height:20px}
-.pills a[aria-current=true]{font-weight:var(--w3)}
 .pills svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .pills text{fill:currentColor;stroke:none;font-size:10px;font-weight:700;letter-spacing:-.02em;text-anchor:middle}
 .pills [aria-current=true] .in{fill:currentColor}.pills [aria-current=true] text{fill:var(--shell)}
-/* PDF는 화살표만 있는 동그라미로 탭바 위에 떠 있다. 내려 읽는 동안(.away)에는 비켜서 금액을 가리지 않고, 올리거나 맨 끝에 닿으면 돌아온다. 토스트는 그 위로 올라온다 */
-#pdf{position:fixed;right:var(--s2);bottom:calc(var(--tab-h) + var(--s2) + env(safe-area-inset-bottom));width:var(--fab);height:var(--fab);padding:0;justify-content:center;box-shadow:var(--shadow);transition:transform .32s cubic-bezier(.22,.61,.36,1),opacity .2s ease}
-.away #pdf:not(:focus-visible){transform:translateY(calc(100% + var(--s2)));opacity:0;pointer-events:none}
-#pdf span{display:none}
-#pdf svg{width:24px;height:24px}
-.toast{bottom:calc(var(--tab-h) + var(--fab) + var(--s2)*2 + env(safe-area-inset-bottom))}}
+/* 360px보다 좁으면 달과 PDF 버튼의 그림을 빼고 글자만 */
+.menu{grid-template-columns:auto auto;justify-content:space-between;gap:var(--s1)}
+.toast{bottom:calc(var(--tab-h) + var(--s2) + env(safe-area-inset-bottom))}}
+@media screen and (max-width:359px){#now svg,#pdf svg{display:none}}
 </style>
 <div class="picks" id="picks" role="group" aria-label="달 고르기" hidden><div class="grip" id="grip" aria-hidden="true">달 고르기</div><div class="list" id="picklist"></div></div><div class="scrim"></div>
 <div class="toast" id="toast" role="status" data-html2canvas-ignore></div>
@@ -165,74 +161,84 @@ body{padding-bottom:calc(var(--tab-h) + var(--fab) + var(--s2) + env(safe-area-i
   <div class="printhead" id="printhead"></div>
   <div class="hero">
     <h1 id="h1"></h1>
+    <p class="say" id="say"></p>
   </div>
 </header>
 
 <style>
-.fig{position:relative;flex:1;min-height:140px;margin:0;column-gap:var(--gut)}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-8px -12px 0 0)}
-.cap{margin:0 0 var(--s2);font-size:var(--t4);color:var(--ink3)}
+.fig{position:relative;flex:1;min-height:200px;margin:0;column-gap:var(--gut)}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-8px -12px 0)}
+.chart .card{display:flex;flex-direction:column;padding-top:var(--in)}
 .months{border-top:1px solid var(--bar)}
-.months button{all:unset;box-sizing:border-box;cursor:pointer;padding-top:2px;min-height:44px;display:flex;align-items:center;font-size:var(--t4);color:var(--ink3)}
-.months button[aria-current=true]{color:var(--ink);font-weight:var(--w2)}
+.months button{all:unset;box-sizing:border-box;cursor:pointer;min-height:var(--row);display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.months button[aria-current=true]{color:var(--ink)}
 /* 달 이름은 버튼보다 글자가 좁아서 글자를 두른다 */
 .months .num{position:relative}.months button:focus-visible{outline:none}.months button:focus-visible .num::after{content:"";position:absolute;inset:-3px -6px;border:2px solid var(--ring);border-radius:999px}
 .months button,.hue,.lab{transition:color .5s ease,opacity .5s ease,fill .5s ease}
-@media(max-width:760px){.fig{flex:none;height:224px}.mo{display:none}.months .num{font-variant-numeric:normal;letter-spacing:-.03em}}
+@media(max-width:760px){.fig{flex:none;height:200px}.mo{display:none}.months button{font-size:var(--t4)}.months button[aria-current=true]{font-weight:var(--w3)}}
 </style>
-<section class="wrap" aria-label="달 고르기">
-  <p class="cap">월말 잔액, 만 원</p>
-  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="달별 월말 잔액"></svg></div>
-  <div class="months" id="months"></div>
+<section class="part chart" aria-label="달 고르기">
+  <header><h2>월말 잔액</h2><b>만 원</b></header>
+  <div class="card">
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="달별 월말 잔액"></svg></div>
+    <div class="months" id="months"></div>
+  </div>
 </section>
 </div>
 
 <style>
-/* 내역: 제목과 합계는 크게 쓰고 진한 선으로 묶는다. 날짜, 이름, 금액은 각각 한 줄로 서서 위아래로 훑으면 읽힌다 */
-.part+.part{margin-top:var(--s4)}
-.part header{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);height:var(--ph);border-bottom:1px solid var(--ink)}
-.part h2,.part header b{margin:0;font:var(--w3) var(--t2)/var(--lh) var(--fd);letter-spacing:var(--ls-title);font-variant-numeric:normal}
-.items,.items ul{list-style:none;margin:0;padding:0}
-.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);align-items:baseline;padding:var(--s1) 0;word-break:keep-all}
-/* 줄마다 옅은 선. 한 줄은 선까지 40px */
-.items:not(.people) li+li{border-top:1px solid var(--line);padding-top:calc(var(--s1) - 1px)}
-.people{padding-top:var(--s1)}
-.items .dated{grid-template-columns:48px minmax(0,1fr) auto;column-gap:var(--s1)}
-.amt{font-family:var(--fd);font-weight:var(--w2);line-height:1}
-/* 이달 결산: 이월에서 더하고 빼서 월말 잔액으로 끝난다. 부호는 앞에 한 칸(24px), 0원은 줄째 흐리게 */
-#ledger .ind{grid-template-columns:24px minmax(0,1fr) auto;column-gap:0}
-#ledger .ind i{font-size:inherit;color:var(--ink3)}
-.items .dim,.items .dim .amt{color:var(--ink3);font-weight:var(--w1)}
-.items:not(.people) .sum{border-top-color:var(--ink)}
-.items .sum,.items .sum .amt{font-weight:var(--w3)}
-.items i{font-style:normal;font-size:var(--t4);line-height:1;color:var(--ink2);white-space:nowrap}
-.people span+span{color:var(--ink2)}
+/* 묶음: 제목과 건수는 카드 밖, 카드 안에는 목록만. 옆 카드와 높이를 맞춘다 */
+.part:not([hidden]){display:flex;flex-direction:column}
+.part>header{display:flex;align-items:center;gap:var(--s1);height:var(--row);padding:0 var(--in)}
+.part h2,.part>header b{margin:0;font:var(--w3) var(--t2)/1 var(--fd);letter-spacing:var(--ls-title)}
+.part>header b{color:var(--ink3);font-weight:inherit}
+.part>header+*{flex:1;padding:var(--s1) var(--in);background:var(--bg);border-radius:var(--r1)}
+/* 목록: 한 줄은 모두 --row, 줄 사이는 옅은 선 하나. 첫 줄도 투명한 선을 가져서 글자 높이가 어긋나지 않는다 */
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s2);align-items:baseline;align-content:center;min-height:var(--row);padding:var(--s1) 0;border-top:1px solid transparent;word-break:keep-all}
+.items li+li{border-color:var(--line)}
+.items .dated,.people li{grid-template-columns:64px minmax(0,1fr) auto;column-gap:0}
+.items i{font-style:normal;color:var(--ink3);white-space:nowrap}
 .items i b{font-weight:var(--w2);color:var(--ink)}
-.none{grid-column:1/-1;color:var(--ink3)}
-.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);padding-top:var(--s2)}
-.names .none{margin-top:calc(-1*var(--s1))}
-/* 휴대폰 배경: 하늘은 페이지 맨 위에서 시작해 내용과 같이 올라간다. 위 메뉴 줄은 맨 위에서는 색 없이 흐림만 있고, 내려오면(.down) 바탕색을 옅게 깔아서 지나가는 막대 색이 얼룩처럼 번지지 않는다. 흐림을 .gnb에 바로 걸면 그 안의 탭바와 PDF 버튼이 제자리를 잃어서 ::before에 건다 */
-@media screen and (max-width:760px){
-html{background:var(--sky),var(--page)}
-body{background:none}
-.gnb{background:none}
-.gnb::before{content:"";position:absolute;z-index:-1;inset:0;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-.gnb::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--page);opacity:0;transition:opacity .25s ease}
-.down .gnb::after{opacity:.76}
-.logo{margin-left:calc(var(--in) - 6px)}
-.top{background:none}}
-/* 휴대폰: 잔액과 그래프는 판 없이 하늘 위에 바로 놓고, 내역은 묶음마다 흰 카드 하나. 안쪽 여백이 모두 --in이라 로고, 잔액부터 회비까지 글자가 한 줄로 서고, 카드 사이는 16px */
-@media screen and (max-width:760px){
-.floor .wrap{padding-top:var(--s2)}
-.part{padding:var(--s1) var(--in) var(--s2);background:var(--bg);border-radius:var(--r1)}
-.part+.part{margin-top:var(--s2)}
-.part header{border-bottom:0}}
-/* 단원 명단은 큰 제목 없이 목록부터 시작한다. 첫 줄은 결산의 내역 제목과 같은 높이(--head). 어느 화면인지는 메뉴가 알려 주고, 제목은 화면 읽기와 인쇄에만 남긴다 */
-@media screen{.people-only .top{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.shot .people-only .top{display:none}}
-@media screen and (min-width:761px){.people-only .floor .wrap{padding-top:var(--head)}}
-/* 날짜, 이름, 세례명. 세례명은 이름 바로 옆에 붙이고, 넓으면 세 줄로 나눈다 */
-.people{columns:3 300px;column-gap:var(--s5)}
-.people li{grid-template-columns:40px 72px minmax(0,1fr);column-gap:var(--s2);break-inside:avoid}
-@media(min-width:761px) and (max-width:1100px){#main:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:var(--s4)}.part+.part{margin-top:0}.out{grid-area:1/2/span 3}}
+.amt{padding-left:var(--s1);font-weight:var(--w2)}
+/* 이달 결산: 이월에서 더하고 빼서 월말 잔액으로 끝난다. 부호는 금액 바로 앞에, 0원은 줄째 흐리게 */
+.items .dim,.people span+span{color:var(--ink3)}
+.items .sum{border-color:var(--ink)}.items .sum,.items .sum .amt{font-weight:var(--w3)}
+.items .none{grid-template-columns:1fr}.none{color:var(--ink3)}
+/* 회비 낸 사람: 세 명씩 한 줄. 마지막 줄이 모자라면 빈칸을 채워서 줄 선이 끝까지 이어진다 */
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.names>*{display:flex;align-items:center;min-height:var(--row);border-top:1px solid transparent}
+.names>:nth-child(n+4){border-color:var(--line)}
+.names>.none{grid-column:1/-1}
+/* 아랫줄 카드의 크기. 네 줄이 넘는 카드(tight)만 --row로 조이고, 그때도 첫 줄 글자는 옆 카드와 같은 높이에서 시작한다. 태블릿의 지출 내역은 이달 결산 옆에 서니까 그 줄 높이를 따른다 */
+@media screen and (min-width:761px){
+#main .part+.part>header+*{min-height:var(--low)}
+#main .part+.part:not(.out)>header+:not(.tight){--row:var(--row2)}
+#main .part+.part>.tight{padding-top:calc(var(--s1) + (var(--row2) - var(--row))/2)}}
+@media screen and (min-width:1101px){#main .out>header+:not(.tight){--row:var(--row2)}}
+@media screen and (min-width:761px) and (max-width:1100px){#main .part+.out>.tight{padding-top:var(--s1)}}
+/* 넘치는 카드(long)는 안에서 스크롤한다. 합계 줄은 늘 아래에 붙어 있고, 밑에 더 있으면(more) 그 위가 흐려지고 아래 화살표(.dn)가 뜬다. 누르면 내려가고, 끝까지 내리면 사라진다. 스크롤 막대가 자리를 차지하면(--sb) 그만큼 여백을 줄여서 금액이 밀리지 않는다. 휴대폰, PDF, 인쇄는 다 펼친다 */
+@media screen and (min-width:761px){
+html:not(.shot) #main .part+.part>header+*{max-height:var(--cap)}
+html:not(.shot) .long{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ring) transparent;padding-right:calc(var(--in) - var(--sb,0px))}
+html:not(.shot) .long .sum{position:sticky;bottom:0;background:var(--bg);box-shadow:0 var(--s2) 0 var(--bg)}
+html:not(.shot) .long .sum::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% + 1px);height:calc(var(--row)*1.5);background:linear-gradient(to top,var(--bg) 55%,transparent);opacity:0;transition:opacity .15s;pointer-events:none}
+html:not(.shot) .more .sum::before{opacity:1}
+#main .part+.part{position:relative}
+html:not(.shot) .long+.dn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:0;right:0;bottom:var(--s2);margin:auto;width:36px;height:36px;display:grid;place-items:center;border-radius:999px;background:var(--ink);color:var(--bg);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s,background .15s}
+html:not(.shot) .out .long+.dn{bottom:calc(var(--row) + var(--s2))}
+html:not(.shot) .more+.dn{opacity:1;visibility:visible}
+.dn::after{content:"";position:absolute;inset:-4px}
+.dn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.long:focus-visible,html:not(.shot) .dn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}}
+@media screen and (min-width:761px) and (hover:hover){html:not(.shot) .more+.dn:hover{background:var(--ink2)}}
+.dn{display:none}
+/* 단원 명단: 날짜, 이름, 세례명. 넓으면 세 줄로 나눠 위에서 아래로 읽는다(--n은 한 줄에 들어가는 사람 수). 큰 제목은 화면 읽기와 인쇄에만 남긴다 */
+.people-only .part{grid-column:1/-1}
+@media screen{.people-only .top{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.shot .people-only .top{display:none}.stage.people-only{padding-top:var(--head)}}
+@media(min-width:1101px){.people{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--n),auto);grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--in)*2 + var(--g))}.people .first{border-color:transparent}}
+/* 태블릿은 두 칸, 휴대폰은 한 칸 */
+@media(max-width:1100px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.chart{grid-column:auto}}
 </style>
 <div class="floor">
 <main class="wrap" id="main">
@@ -264,18 +270,19 @@ body{background:none}
 
 <style>
 @media print{@page{size:A4;margin:12mm}
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--line:rgba(0,0,0,.3);--m:0px;--in:0px;--gut:12px;--t1:24px;--t2:15px;--t3:12px;--t4:10px;--lh:1.45}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--page:#fff;--sky:none;--line:rgba(0,0,0,.3);--m:0px;--in:0px;--g:16px;--row:28px;--gut:12px;--t1:24px;--t2:15px;--t3:12px;--t4:10px;--lh:1.45}
 #band,.gnb,.pick svg,.picks,.scrim,.toast{display:none!important}
 .printhead{display:block;color:var(--ink3)}
-.top{background:none}.cap{margin-bottom:6px}
-.hero{padding:8px 0 12px}
-.hero h1{gap:0}.pick{height:auto;padding:0;font-size:inherit;background:none;border:0}
-.top>section:not([hidden]){padding-bottom:16px}.fig{flex:none;min-height:0;width:auto!important;height:200px}.fig text{font-size:var(--t4)}
-.months button{min-height:20px}.months button,.hue{transition:none}
-.floor .wrap{padding:0}
-#main:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:20px 28px}
-.part+.part{margin-top:0}.out{grid-area:1/2/span 3}
-.part header{height:28px}.items li,.items:not(.people) li+li{padding:4px 0;break-inside:avoid}#ledger .ind{grid-template-columns:14px minmax(0,1fr) auto}.items .dated{grid-template-columns:28px minmax(0,1fr) auto}.names{gap:4px 12px;padding-top:7px}.names .none{margin-top:-3px}}
+.stage{padding:0;column-gap:28px}
+/* 종이에는 카드가 없으니까 제목 아래에 진한 선을 긋는다. 지출은 길어질 수 있어서 오른쪽 한 줄을 다 쓴다 */
+.part>header{border-bottom:1px solid var(--ink)}.part>header+*{padding:0}
+.out{grid-area:3/2/span 3}
+.hero{padding:8px 0 0}
+.hero h1{gap:0}.say{margin:2px 0 0}.pick{height:auto;padding:0;font-size:inherit;background:none;border:0}
+.chart .card{padding-top:8px}.fig{flex:none;min-height:0;width:auto!important;height:200px}.fig text{font-size:var(--t4)}
+.months button{min-height:20px;font-size:var(--t4)}.months button,.hue{transition:none}
+.items li{min-height:0;padding:4px 0;break-inside:avoid}.items .dated,.people li{grid-template-columns:40px minmax(0,1fr) auto}
+.names>*{min-height:26px}}
 </style>
 <script type="application/json" id="data">{"updated": "2026-12-29", "years": {"2026": {"label": "2026", "rows": {"carry": [187100, 178381, 143386, 178401, 114915, 149930, 616932, 453444, 17361, 52368, 77372, 147378], "dues": [40000, 45000, 35000, 45000, 35000, 35000, 35000, 35000, 35000, 25000, 70000, 70000], "donation": [0, 0, 0, 150000, 0, 200000, 0, 40000, 0, 0, 0, 200000], "mt": [0, 0, 0, 0, 0, 280000, 240000, 530000, 0, 0, 0, 0], "etc": [1, 15, 15, 514, 15, 12, 12, 537, 7, 4, 6, 24], "unk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "exp": [-48720, -80010, 0, -259000, 0, -48010, -438500, -1041620, 0, 0, 0, 0], "bal": [178381, 143386, 178401, 114915, 149930, 616932, 453444, 17361, 52368, 77372, 147378, 417402], "out": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "members": [["홍찬기", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["장상은", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["남수정", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["박선주", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["황정혁", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["이희준", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["신규섭", ["납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["박보영", ["납부", "납부", "납부", "납부", null, null, null, null, null, null, null, null]], ["강미나", [null, null, null, null, null, null, "납부", "납부", null, null, null, null]], ["김희은", [null, null, null, null, null, null, null, null, null, null, "납부", null]], ["이영준", [null, null, null, null, "납부", "납부", "납부", "납부", "납부", "납부", "납부", "납부"]], ["이지원", [null, null, null, null, null, null, null, null, null, null, null, "납부"]], ["남솔잎", ["납부", "납부", null, null, null, null, null, null, null, null, null, null]], ["강한솔", ["환불", "환불", "환불", null, null, null, null, null, null, null, null, null]]], "expenses": [["01-12", -48720, "세모쇄 (사순 부활 특송 악보 인쇄)", ""], ["02-23", -80010, "세모쇄 (미사곡 악보 출력)", ""], ["04-19", -259000, "다홍 난곡2호점 (회식비)", ""], ["06-02", -48010, "세모쇄 (악보 인쇄)", ""], ["07-01", -160000, "네이버페이 (MT 숙소)", ""], ["07-01", -265000, "네이버페이 (MT 숙소)", ""], ["07-04", -8200, "쿠팡 (견출지)", ""], ["07-07", -5300, "알파 서울대역점 (견출지 추가)", ""], ["08-03", -160000, "네이버페이 (MT 숙소 추가)", ""], ["08-07", -307790, "롯데마트 월드타워점", "MT"], ["08-08", -209970, "인제 하나로마트", "MT"], ["08-08", -38310, "인제 하나로마트", "MT"], ["08-12", -55550, "이희준 (기름값, 장보기)", "MT"], ["08-12", -50000, "홍찬기 (기름값)", "MT"], ["08-12", -50000, "남수정 (기름값)", "MT"], ["08-12", -50000, "이재아 (기름값)", "MT"], ["08-12", -120000, "홍찬기 (숙소 추가분 개인카드 결제)", "MT"]], "donations": [["04-12", 100000, "부활 축하금"], ["04-20", 50000, "이재아 선생님 (회식 찬조)"], ["06-30", 200000, "이름 없음"], ["07-01", 30000, "박선주 (MT비와 함께 보내주심)"], ["08-07", 30000, "반주자 선생님"], ["08-13", 10000, "홍찬기 (MT 찬조)"], ["12-29", 100000, "이재아 선생님"], ["12-29", 100000, "홍찬기"]], "notes": {}}, "2027": {"label": "2027", "rows": {"dues": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "donation": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "mt": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "etc": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "unk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "exp": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "carry": [417402, null, null, null, null, null, null, null, null, null, null, null], "bal": [null, null, null, null, null, null, null, null, null, null, null, null], "out": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "members": [["홍찬기", [null, null, null, null, null, null, null, null, null, null, null, null]], ["장상은", [null, null, null, null, null, null, null, null, null, null, null, null]], ["남수정", [null, null, null, null, null, null, null, null, null, null, null, null]], ["박선주", [null, null, null, null, null, null, null, null, null, null, null, null]], ["황정혁", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이희준", [null, null, null, null, null, null, null, null, null, null, null, null]], ["신규섭", [null, null, null, null, null, null, null, null, null, null, null, null]], ["김희은", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이지원", [null, null, null, null, null, null, null, null, null, null, null, null]], ["이영준", [null, null, null, null, null, null, null, null, null, null, null, null]]], "expenses": [], "donations": [], "notes": {}}}, "current": "2026", "roster": [["김희은", "엘리사벳", "01-04"], ["최선미", "마르티나", "01-30"], ["이재아", "지그프리드", "02-15"], ["이희준", "제노", "04-12"], ["장상은", "요안나 잔다크", "05-30"], ["강영수", "안토니오", "06-13"], ["이영준", "베드로", "06-29"], ["홍찬기", "바오로", "06-29"], ["황정혁", "베드로", "06-29"], ["이지원", "크리스티나", "07-24"], ["박선주", "글라라", "08-11"], ["남수정", "엘리사벳", "09-23"], ["신규섭", "프란치스코", "10-04"]]}</script>
 <script>
@@ -295,53 +302,63 @@ const go=(y,m)=>{Y=y;M=m;history.replaceState(null,'','#m'+y+'-'+(m+1));render()
 let shownY=null;
 /* 제목의 달을 누르면 열리는 목록. 주소와 화면은 아래 달 버튼과 똑같이 go()로 바꾼다 */
 const picks=document.getElementById('picks');
-const openPicks=on=>{picks.hidden=!on;const b=document.getElementById('pick');if(b)b.setAttribute('aria-expanded',on);if(on)picks.querySelector('[aria-current=true]').focus({preventScroll:true})};
+let opener='pick';
+const back=()=>{const b=document.getElementById(opener);if(b)b.focus({preventScroll:true})};
+const openPicks=on=>{picks.hidden=!on;['pick','now'].forEach(k=>{const b=document.getElementById(k);if(b)b.setAttribute('aria-expanded',on)});if(on)picks.querySelector('[aria-current=true]').focus({preventScroll:true})};
 document.addEventListener('click',e=>{
-  const m=e.target.closest('#picks button');
-  if(m){go(Y,+m.dataset.i);document.getElementById('pick').focus({preventScroll:true})}
-  else if(e.target.closest('#pick'))openPicks(picks.hidden);
+  const m=e.target.closest('#picks button'),o=e.target.closest('#pick,#now');
+  if(m){go(Y,+m.dataset.i);back()}
+  else if(o){opener=o.id;picks.classList.toggle('atnow',opener==='now');openPicks(picks.hidden)}
   else if(!e.target.closest('#picks'))openPicks(false);
 });
 picks.addEventListener('keydown',e=>{
   const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3}[e.key];
   if(step){e.preventDefault();e.stopPropagation();const n=picks.querySelectorAll('button')[+e.target.dataset.i+step];if(n)n.focus()}
-  if(e.key==='Escape'){openPicks(false);document.getElementById('pick').focus()}
+  if(e.key==='Escape'){openPicks(false);back()}
 });
-picks.addEventListener('focusout',e=>{if(e.relatedTarget&&!picks.contains(e.relatedTarget)&&e.relatedTarget.id!=='pick')openPicks(false)});
+picks.addEventListener('focusout',e=>{if(e.relatedTarget&&!picks.contains(e.relatedTarget)&&!e.relatedTarget.closest('#pick,#now'))openPicks(false)});
 /* 바텀시트 손잡이를 아래로 끌면 닫힌다 */
 const grip=document.getElementById('grip');let from=null;
 grip.addEventListener('pointerdown',e=>{from=e.clientY;grip.setPointerCapture(e.pointerId);picks.style.transition='none'});
 grip.addEventListener('pointermove',e=>{if(from!==null)picks.style.transform=`translateY(${Math.max(0,e.clientY-from)}px)`});
 ['pointerup','pointercancel'].forEach(t=>grip.addEventListener(t,e=>{if(from===null)return;const far=e.clientY-from>60;from=null;picks.style.transition='';picks.offsetHeight;picks.style.transform='';if(far)openPicks(false)}));
-function slide(dir){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  /* 휴대폰은 여백 안에서만 움직인다. 화면 밖으로 나가면 폭이 넓어져서 탭바와 PDF 버튼이 밀려난다 */
-  const far=innerWidth>760?44:12;
-  const ns=[document.querySelector('.hero'),...[...document.querySelectorAll('section.wrap,main.wrap')].filter(n=>!n.hidden)].filter(Boolean);
-  ns.forEach((n,i)=>{try{n.animate([{transform:'translateX('+(dir*far)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:i*45,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'})}catch(e){}});
+/* 해와 명단을 오갈 때: 보던 화면이 먼저 사라지고(OUT) 새 화면이 통째로 나타난다(IN). PC는 메뉴 순서대로 옆에서, 휴대폰은 제자리에서 살짝 올라온다. 띠, 로고, 메뉴는 가만히 있고, 누른 메뉴는 바로 바뀐다. 막대는 이미 다 찬 모습으로 같이 나타난다 */
+const OUT=90,IN=240,stage=document.querySelector('.stage'),still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let leaving=null;
+const mark=y=>document.querySelectorAll('.pills a').forEach((a,i)=>a.setAttribute('aria-current',String(TABS[i]===y)));
+function leave(y,show){
+  clearTimeout(leaving);mark(y);
+  stage.animate([{opacity:getComputedStyle(stage).opacity},{opacity:0}],{duration:OUT,easing:'ease-in',fill:'forwards'});
+  leaving=setTimeout(()=>{leaving=null;show();stage.getAnimations().forEach(b=>{if(b.effect.getTiming().fill==='forwards')b.cancel()})},OUT);
+}
+function arrive(dir){
+  if(still())return;
+  stage.animate([{opacity:0,transform:innerWidth>760?`translateX(${dir*24}px)`:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:IN,easing:'cubic-bezier(.22,.61,.36,1)'});
 }
 
 function renderRoster(up){
   document.querySelector('section[aria-label]').hidden=true;
   document.getElementById('main').hidden=true;
   document.getElementById('rmain').hidden=false;
-  const R=D.roster||[];
+  const R=D.roster||[],n3=Math.ceil(R.length/3);
   document.getElementById('printhead').textContent=`삐에뜨로 성가대 단원 명단 · Updated ${up}`;
-  document.getElementById('h1').innerHTML=`<span class="lead"><span class="num">${R.length}</span>명</span><br><b>단원 명단</b>`;
+  document.getElementById('h1').innerHTML=`<span class="lead"><span class="num">${R.length}</span>명</span><br><b>단원 명단</b>`;document.getElementById('say').textContent='';past();
   document.getElementById('rn').textContent=R.length?`${R.length}명`:'';
-  document.getElementById('roster').innerHTML=R.length?`<ul class="items people">${R.map(([n,b,d])=>`<li><i class="num">${md(d)}</i><span>${esc(n)}</span><span>${esc(b)}</span></li>`).join('')}</ul>`:'<p class="none">아직 정리 전이에요.</p>';
+  document.getElementById('roster').innerHTML=R.length?`<ul class="items people" style="--n:${n3}">${R.map(([n,b,d],i)=>`<li${i%n3?'':' class="first"'}><i class="num">${md(d)}</i><span>${esc(n)}</span><span>${esc(b)}</span></li>`).join('')}</ul>`:'<p class="none">아직 정리 전이에요.</p>';
 }
+/* 달 알약이 메뉴 줄 뒤로 다 올라가면 메뉴 줄에 같은 달을 띄운다 */
+function past(){const b=document.getElementById('pick');document.documentElement.classList.toggle('past',!!b&&b.getBoundingClientRect().bottom<document.querySelector('.gnb').getBoundingClientRect().bottom)}
 function render(){
   openPicks(false);
   const up=D.updated.split('-').map(Number).join('. ')+'.';
   if(!document.querySelector('.pills')){
-    document.getElementById('menu').innerHTML=`<a class="logo" href="#m${D.current}-${Math.max(0,last(D.current))+1}" aria-label="Pietro, 삐에뜨로 성가대 회비"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mk" gradientUnits="userSpaceOnUse" x1="12" y1="6" x2="88" y2="94"><stop offset="0" stop-color="${tok('--b1')}"/><stop offset=".36" stop-color="${tok('--b2')}"/><stop offset=".68" stop-color="${tok('--b3')}"/><stop offset="1" stop-color="${tok('--b4')}"/></linearGradient></defs><path fill="${tok('--ink')}" d="M50 0C84.5 0 100 15.5 100 50S84.5 100 50 100 0 84.5 0 50 15.5 0 50 0Z"/><path fill="url(#mk)" d="M50 10.6C77.4 10.6 89.4 22.6 89.4 50S77.4 89.4 50 89.4 10.6 77.4 10.6 50 22.6 10.6 50 10.6Z"/><path fill="${tok('--ink')}" d="M76.81 27.50C88.52 41.46 85.71 60.70 70.02 73.86C54.34 87.02 34.90 86.46 23.19 72.50C11.48 58.54 14.29 39.30 29.98 26.14C45.66 12.98 65.10 13.54 76.81 27.50Z"/><path fill="${tok('--shell')}" fill-rule="evenodd" d="M43.66 69.5L36.5 69.5L36.5 30.5L51.89 30.5Q56.58 30.5 59.69 32.37Q62.79 34.24 64.35 37.22Q65.9 40.2 65.9 43.41Q65.9 46.63 64.35 49.6Q62.79 52.58 59.69 54.48Q56.58 56.38 51.89 56.38L43.66 56.38L43.66 69.5ZM51.83 36.72L43.66 36.72L43.66 50.16L51.83 50.16Q54.15 50.16 55.68 49.18Q57.21 48.21 57.97 46.65Q58.74 45.1 58.74 43.46Q58.74 41.78 57.97 40.25Q57.21 38.72 55.68 37.72Q54.15 36.72 51.83 36.72Z"/></svg><svg class="word" viewBox="0 -750 2705 770" aria-hidden="true"><path d="M128.6 0L0 0L0 -700L276.2 -700Q360.4 -700 416.2 -666.4Q472 -632.8 499.9 -579.4Q527.8 -525.9 527.8 -468.2Q527.8 -410.5 499.9 -357.1Q472 -303.6 416.2 -269.6Q360.4 -235.5 276.2 -235.5L128.6 -235.5L128.6 0ZM275.3 -588.4L128.6 -588.4L128.6 -347.2L275.3 -347.2Q316.9 -347.2 344.3 -364.7Q371.8 -382.2 385.5 -410.1Q399.2 -438 399.2 -467.3Q399.2 -497.6 385.5 -525Q371.8 -552.4 344.3 -570.4Q316.9 -588.4 275.3 -588.4Z"/><path d="M689.2 -578.9Q656.1 -578.9 634.8 -600.7Q613.5 -622.4 613.5 -652.7Q613.5 -683 634.8 -704.7Q656.1 -726.5 689.2 -726.5Q722.3 -726.5 744 -704.7Q765.8 -683 765.8 -652.7Q765.8 -622.4 744 -600.7Q722.3 -578.9 689.2 -578.9ZM752.5 0L626.7 0L626.7 -501.4L752.5 -501.4L752.5 0Z"/><path d="M1117.2 9.5Q1052.9 9.5 1006.1 -12.8Q959.3 -35 928.5 -72.4Q897.8 -109.7 882.6 -156.1Q867.5 -202.4 867.5 -250.7Q867.5 -298.9 882.2 -344.8Q896.8 -390.7 926.6 -428.5Q956.4 -466.4 1002.8 -488.6Q1049.1 -510.8 1112.5 -510.8Q1180.6 -510.8 1232.6 -480.5Q1284.7 -450.3 1314 -392.1Q1343.3 -333.9 1343.3 -247.8L1343.3 -215.7L994.3 -215.7Q997.1 -164.6 1029.3 -127.2Q1061.4 -89.9 1117.2 -89.9Q1149.4 -89.9 1170.2 -100.3Q1191 -110.7 1202.4 -124.4Q1213.7 -138.1 1218.5 -148Q1223.2 -158 1223.2 -158L1339.5 -158Q1339.5 -158 1334.8 -141.4Q1330.1 -124.9 1317.3 -99.8Q1304.5 -74.7 1279.9 -49.7Q1255.4 -24.6 1215.6 -7.6Q1175.9 9.5 1117.2 9.5ZM994.3 -298L1222.2 -298Q1219.4 -356.6 1187.2 -385Q1155.1 -413.4 1111.6 -413.4Q1063.3 -413.4 1031.2 -382.6Q999 -351.9 994.3 -298Z"/><path d="M1661.7 9.5Q1610.6 9.5 1577.5 -5.7Q1544.4 -20.8 1525.9 -45.4Q1507.5 -70 1499.9 -99.3Q1492.4 -128.6 1492.4 -157L1492.4 -400.1L1406.3 -400.1L1406.3 -501.4L1492.4 -501.4L1492.4 -626.2L1618.2 -626.2L1618.2 -501.4L1730.7 -501.4L1730.7 -400.1L1618.2 -400.1L1618.2 -159.9Q1618.2 -92.7 1693.8 -92.7Q1711.8 -92.7 1727.4 -95.1Q1743 -97.4 1743 -97.4L1743 0.9Q1743 0.9 1718.9 5.2Q1694.8 9.5 1661.7 9.5Z"/><path d="M1963.9 0L1838.1 0L1838.1 -501.4L1963 -501.4L1963 -432.3L1967.7 -432.3Q1981 -461.6 2011.2 -486.2Q2041.5 -510.8 2102.1 -510.8Q2121 -510.8 2133.3 -508.4Q2145.6 -506.1 2145.6 -506.1L2145.6 -384.1Q2145.6 -384.1 2131.9 -385.9Q2118.1 -387.8 2098.3 -387.8Q2032.1 -387.8 1998 -350.9Q1963.9 -314.1 1963.9 -231.8L1963.9 0Z"/><path d="M2446.9 9.5Q2364.6 9.5 2306.9 -27.4Q2249.2 -64.3 2219.4 -123.4Q2189.6 -182.6 2189.6 -250.7Q2189.6 -318.8 2219.4 -377.9Q2249.2 -437 2306.9 -473.9Q2364.6 -510.8 2446.9 -510.8Q2530.1 -510.8 2587.4 -473.9Q2644.6 -437 2674.4 -377.9Q2704.2 -318.8 2704.2 -250.7Q2704.2 -182.6 2674.4 -123.4Q2644.6 -64.3 2587.4 -27.4Q2530.1 9.5 2446.9 9.5ZM2446.9 -95.5Q2489.5 -95.5 2518.3 -117.3Q2547.2 -139.1 2562.3 -174.5Q2577.4 -210 2577.4 -250.7Q2577.4 -292.3 2562.3 -327.3Q2547.2 -362.3 2518.3 -384.1Q2489.5 -405.8 2446.9 -405.8Q2405.3 -405.8 2375.9 -384.1Q2346.6 -362.3 2331.5 -327.3Q2316.4 -292.3 2316.4 -250.7Q2316.4 -210 2331.5 -174.5Q2346.6 -139.1 2375.9 -117.3Q2405.3 -95.5 2446.9 -95.5Z"/></svg></a><div class="pills">`+TABS.map(k=>`<a href="${k==='roster'?'#roster':`#m${k}-${Math.max(0,last(k))+1}`}">${ticon(k)}${esc(tlabel(k))}</a>`).join('')+`</div><div class="right"><button id="pdf" data-html2canvas-ignore${PDF?' class="on"':''} aria-label="PDF 저장"><span>PDF</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M2.5 13.5h11"/></svg></button></div>`;
+    document.getElementById('menu').innerHTML=`<a class="logo" href="#m${D.current}-${Math.max(0,last(D.current))+1}" aria-label="Pietro, 삐에뜨로 성가대 회비"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mk" gradientUnits="userSpaceOnUse" x1="12" y1="6" x2="88" y2="94"><stop offset="0" stop-color="${tok('--b1')}"/><stop offset=".36" stop-color="${tok('--b2')}"/><stop offset=".68" stop-color="${tok('--b3')}"/><stop offset="1" stop-color="${tok('--b4')}"/></linearGradient></defs><path fill="${tok('--ink')}" d="M50 0C84.5 0 100 15.5 100 50S84.5 100 50 100 0 84.5 0 50 15.5 0 50 0Z"/><path fill="url(#mk)" d="M50 10.6C77.4 10.6 89.4 22.6 89.4 50S77.4 89.4 50 89.4 10.6 77.4 10.6 50 22.6 10.6 50 10.6Z"/><path fill="${tok('--ink')}" d="M76.81 27.50C88.52 41.46 85.71 60.70 70.02 73.86C54.34 87.02 34.90 86.46 23.19 72.50C11.48 58.54 14.29 39.30 29.98 26.14C45.66 12.98 65.10 13.54 76.81 27.50Z"/><path fill="${tok('--shell')}" fill-rule="evenodd" d="M37.39 71.7L34.94 71.7L34.94 33.86L40.1 28.7L51.12 28.7Q55.99 28.7 59.54 30.19Q63.1 31.68 65.08 34.9Q67.06 38.13 67.06 43.36Q67.06 48.34 64.86 51.69Q62.68 55.03 58.91 56.71Q55.13 58.38 50.27 58.38L42.55 58.38L42.55 66.54ZM42.55 35.64L42.55 51.57L50.15 51.57Q54.35 51.57 56.9 49.56Q59.45 47.55 59.45 43.23Q59.45 39.46 57.33 37.55Q55.2 35.64 50.75 35.64L42.55 35.64Z"/></svg><svg class="word" viewBox="0 -750 2522 770" aria-hidden="true"><path d="M123.8 0L0 0L0 -700L263.4 -700Q342.6 -700 400.5 -675.7Q458.4 -651.5 490.6 -599Q522.8 -546.5 522.8 -461.4Q522.8 -380.2 487.1 -325.7Q451.5 -271.3 390.1 -244.1Q328.7 -216.8 249.5 -216.8L123.8 -216.8L123.8 0ZM123.8 -587.1L123.8 -327.7L247.5 -327.7Q315.9 -327.7 357.4 -360.4Q399 -393.1 399 -463.4Q399 -524.8 364.4 -555.9Q329.7 -587.1 257.4 -587.1L123.8 -587.1Z"/><path d="M711.4 0L590.6 0L590.6 -521.8L711.4 -521.8L711.4 0ZM651 -582.2Q616.4 -582.2 595.6 -603Q574.8 -623.8 574.8 -657.4Q574.8 -690.1 596.6 -711.4Q618.3 -732.7 651 -732.7Q682.7 -732.7 705.5 -711.9Q728.2 -691.1 728.2 -657.4Q728.2 -623.8 706.5 -603Q684.7 -582.2 651 -582.2Z"/><path d="M1033.7 6.9Q952.5 6.9 895.6 -26.7Q838.6 -60.4 809.4 -120.3Q780.2 -180.2 780.2 -259.4Q780.2 -338.6 810.4 -399.5Q840.6 -460.4 897.5 -495Q954.5 -529.7 1034.7 -529.7Q1094.1 -529.7 1138.6 -508.4Q1183.2 -487.1 1213.4 -450.5Q1243.6 -413.9 1258.4 -367.3Q1273.3 -320.8 1272.3 -269.3Q1271.3 -257.4 1270.3 -246Q1269.3 -234.7 1267.3 -221.8L901 -221.8Q904 -187.1 919.3 -158.4Q934.7 -129.7 962.9 -112.9Q991.1 -96 1033.7 -96Q1058.4 -96 1081.2 -102.5Q1104 -108.9 1121.3 -121.8Q1138.6 -134.7 1144.6 -154.5L1265.4 -154.5Q1252.5 -98 1217.8 -62.4Q1183.2 -26.7 1135.2 -9.9Q1087.1 6.9 1033.7 6.9ZM903 -311.9L1154.5 -311.9Q1154.5 -344.6 1139.6 -371.3Q1124.8 -398 1097.5 -413.4Q1070.3 -428.7 1031.7 -428.7Q990.1 -428.7 962.4 -411.9Q934.7 -395 919.8 -368.3Q905 -341.6 903 -311.9Z"/><path d="M1621.2 0L1563.8 0Q1500.4 0 1460.3 -16.8Q1420.2 -33.7 1401.4 -71.3Q1382.6 -108.9 1382.6 -172.3L1382.6 -414.9L1302.4 -414.9L1302.4 -521.8L1382.6 -521.8L1382.6 -667.3L1503.4 -667.3L1503.4 -521.8L1625.2 -521.8L1625.2 -414.9L1503.4 -414.9L1503.4 -188.1Q1503.4 -148.5 1517.3 -128.2Q1531.1 -107.9 1579.6 -107.9L1621.2 -107.9L1621.2 0Z"/><path d="M1796 0L1675.2 0L1675.2 -521.8L1785.1 -521.8L1792 -453.5Q1811.8 -483.2 1837.1 -499.5Q1862.3 -515.8 1891.6 -522.8Q1920.8 -529.7 1950.5 -529.7Q1961.4 -529.7 1970.8 -529.7Q1980.2 -529.7 1986.1 -528.7L1986.1 -413.9L1954.4 -413.9Q1902.9 -413.9 1867.3 -394.1Q1831.7 -374.3 1813.8 -337.6Q1796 -301 1796 -247.5L1796 0Z"/><path d="M2266.5 6.9Q2186.3 6.9 2128.4 -25.7Q2070.5 -58.4 2039.3 -118.8Q2008.1 -179.2 2008.1 -260.4Q2008.1 -342.6 2039.8 -402.5Q2071.5 -462.4 2128.9 -496Q2186.3 -529.7 2266.5 -529.7Q2345.7 -529.7 2403.2 -496Q2460.6 -462.4 2491.3 -401.5Q2522 -340.6 2522 -258.4Q2522 -178.2 2491.8 -118.3Q2461.6 -58.4 2404.2 -25.7Q2346.7 6.9 2266.5 6.9ZM2265.5 -103Q2315 -103 2345.2 -124.8Q2375.4 -146.5 2389.3 -182.2Q2403.2 -217.8 2403.2 -259.4Q2403.2 -301 2389.3 -337.6Q2375.4 -374.3 2345.2 -397Q2315 -419.8 2265.5 -419.8Q2216 -419.8 2185.3 -397Q2154.6 -374.3 2140.8 -338.1Q2126.9 -302 2126.9 -259.4Q2126.9 -217.8 2141.3 -181.7Q2155.6 -145.5 2185.8 -124.3Q2216 -103 2265.5 -103Z"/></svg></a><div class="pills">`+TABS.map(k=>`<a href="${k==='roster'?'#roster':`#m${k}-${Math.max(0,last(k))+1}`}">${ticon(k)}${esc(tlabel(k))}</a>`).join('')+`</div><div class="right"><button id="now" type="button" aria-expanded="false" aria-controls="picks"></button><button id="pdf" data-html2canvas-ignore${PDF?' class="on"':''} aria-label="PDF 저장"><span>PDF</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M2.5 13.5h11"/></svg></button></div>`;
     const lg=document.querySelector('.logo'),ls=lg.querySelector('.word').cloneNode(true);ls.setAttribute('xmlns','http://www.w3.org/2000/svg');ls.setAttribute('fill-rule','evenodd');
     lg.style.setProperty('--logo',`url("data:image/svg+xml,${encodeURIComponent(ls.outerHTML)}")`);
     const pb=document.getElementById('pdf');if(pb)pb.addEventListener('click',savePdf);
     document.getElementById('band').textContent=`Updated ${up}`;
   }
-  document.querySelectorAll('.pills a').forEach((a,i)=>a.setAttribute('aria-current',String(TABS[i]===Y)));
+  mark(Y);
   document.querySelector('.stage').classList.toggle('people-only',Y==='roster');
   if(Y==='roster'){renderRoster(up);afterRender();return}
   document.querySelector('section[aria-label]').hidden=false;
@@ -352,6 +369,9 @@ function render(){
   const held=document.activeElement&&document.activeElement.id==='pick';
   document.getElementById('h1').innerHTML=`<button class="pick" id="pick" type="button" aria-expanded="false" aria-controls="picks" aria-label="${M+1}월, 다른 달 고르기"><span><span class="num">${M+1}</span>월</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></button><br><b>${has?`잔액 <span class="num">${won(bal)}<span class="w">원</span></span>`:'아직 정리 전이에요'}</b>`;
   if(held)document.getElementById('pick').focus({preventScroll:true});
+  const now=document.getElementById('now');now.innerHTML=document.getElementById('pick').innerHTML;now.setAttribute('aria-label',`${M+1}월, 다른 달 고르기`);
+  const gap=has?bal-(r.carry[M]||0):0;
+  document.getElementById('say').innerHTML=has?(gap?`지난달보다 <span class="num">${won(Math.abs(gap))}</span>원 ${gap>0?'늘었어요':'줄었어요'}`:'지난달과 같아요'):'';past();
   document.getElementById('picklist').innerHTML=r.bal.map((b,i)=>`<button type="button" data-i="${i}" aria-current="${i===M}"${b==null?' class="dim"':''}>${i+1}월</button>`).join('');
   const mb=document.querySelectorAll('#months button');
   if(mb.length)mb.forEach((b,i)=>b.setAttribute('aria-current',String(i===M)));
@@ -360,7 +380,7 @@ function render(){
     document.querySelectorAll('#months button').forEach(b=>b.addEventListener('click',()=>go(Y,+b.dataset.i)));
   }
 
-  const v=k=>r[k][M]||0,W=n=>`${won(n)}<span class="w">원</span>`,put=(id,html)=>{document.getElementById(id).innerHTML=html};
+  const v=k=>r[k][M]||0,W=n=>`${won(n)}<span class="w">원</span>`,put=(id,html,rows=0)=>{const e=document.getElementById(id);e.innerHTML=html;e.classList.toggle('tight',rows>4)};
   const key=String(M+1).padStart(2,'0')+'-',inMonth=e=>e[0].startsWith(key);
   const ex=y.expenses.filter(inMonth),dn=y.donations.filter(inMonth),mem=y.members.filter(([,s])=>s[M]==='납부');
   const row=(name,amount,date,tag='')=>`<li class="dated"><i class="num">${date}</i><span>${name}${tag?` <i>${tag}</i>`:''}</span><span class="num amt">${W(amount)}</span></li>`;
@@ -368,34 +388,32 @@ function render(){
   /* 이월에 더하고 빼서 잔액. 항목은 0원이어도 늘 같은 자리에 있다 */
   const L=[['','전월 이월',r.carry[M]],['+','회비',v('dues')],['+','찬조',v('donation')],['+','MT, 행사비',v('mt')],['+','기타 (이자 등)',v('etc')],['+','확인 중인 입금',v('unk')],['−','지출',-v('exp')]];
   const sum=(k,a)=>`<li class="sum"><span>${k}</span><span class="num amt">${W(a)}</span></li>`,none=t=>`<li class="none">${t}</li>`;
-  put('ledger',has?L.map(([o,k,a])=>`<li class="${a?'':'dim'}${o?' ind':''}">${o?`<i>${o}</i> `:''}<span>${k}</span><span class="num amt">${W(a)}</span></li>`).join('')+sum('월말 잔액',bal):none('아직 정리 전이에요'));
+  put('ledger',has?L.map(([o,k,a])=>`<li class="${a?'':'dim'}"><span>${k}</span><span class="num amt">${a&&o?`<span class="w">${o}</span>`:''}${W(a)}</span></li>`).join('')+sum('월말 잔액',bal):none('아직 정리 전이에요'));
 
   put('expn',ex.length?`${ex.length}건`:'');
-  put('exp',ex.length?ex.map(([d,a,l,c])=>row(esc(l),a,md(d),c==='확인 중'?`<b>${c}</b>`:esc(c||''))).join('')+sum('합계',ex.reduce((s,e)=>s+e[1],0)):none('이 달은 지출이 없어요.'));
+  put('exp',ex.length?ex.map(([d,a,l,c])=>row(esc(l),a,md(d),c==='확인 중'?`<b>${c}</b>`:esc(c||''))).join('')+sum('합계',ex.reduce((s,e)=>s+e[1],0)):none('이 달은 지출이 없어요.'),ex.length+1);
 
   put('donn',dn.length?`${dn.length}건`:'');
-  put('don',dn.length?dn.map(([d,a,l])=>row(esc(l),a,md(d))).join(''):none('이 달은 찬조가 없어요.'));
+  put('don',dn.length?dn.map(([d,a,l])=>row(esc(l),a,md(d))).join(''):none('이 달은 찬조가 없어요.'),dn.length);
 
-  put('leg',mem.length?`납부 ${mem.length}`:'');
-  put('dues',mem.length?mem.map(([nm])=>`<span>${esc(nm)}</span>`).join(''):'<span class="none">아직 체크 전이에요.</span>');
+  put('leg',mem.length?`${mem.length}명`:'');
+  put('dues',mem.length?mem.map(([nm])=>`<span>${esc(nm)}</span>`).join('')+'<span></span>'.repeat(-mem.length%3+(mem.length%3&&3)):'<span class="none">아직 체크 전이에요.</span>',Math.ceil(mem.length/3));
   if(shownY===Y&&drawn===svg.clientWidth+'x'+svg.clientHeight)tint();
-  else draw(shownY!==Y&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  else draw(shownY===null&&!still());
   afterRender();
 }
-/* 처음 열릴 때 한 번: 띠의 글자와 로고 → 메뉴 → 달과 잔액(한 글자씩) → 막대 → 내역이 위에서부터 차례로 올라온다. 달을 바꿀 때는 하지 않는다 */
+/* 처음 열릴 때 한 번: 띠의 글자 → 메뉴 → 달과 잔액(한 글자씩) → 막대 → 내역이 위에서부터 차례로 올라온다. 로고는 늘 있는 것이라 처음부터 제자리에 있다. 달을 바꿀 때는 하지 않는다 */
 const HOLD=320;
 function enter(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(still())return;
   const all=q=>[...document.querySelectorAll(q)],up=(n,at,y,ms)=>n.animate([{opacity:0,transform:`translateY(${y})`},{opacity:1,transform:'none'}],{duration:ms,delay:at,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
   const run=(ns,at,step,y='14px',ms=560)=>ns.map((n,i)=>up(n,at+i*step,y,ms));
-  const mk=document.querySelector('.mark');if(mk)mk.animate([{opacity:0,transform:'scale(.6) rotate(-16deg)'},{opacity:1,transform:'none'}],{duration:640,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'});
-  run(all('.word path'),100,45,'700px',520);
   run(all('.pills a'),200,60);run(all('#pdf'),380,0);
-  run(all('.pick'),240,0);
+  run(all('.pick'),240,0);run(all('.say'),520,0);
   const b=document.querySelector('.hero h1 b'),ch=letters(b),last=run(ch.spans,320,36,'.42em',620).pop();
   if(last)last.onfinish=ch.done;
-  run(all('#band'),0,0);run(all('.cap'),560,0);run(all('#months button'),420,22);
-  all('.floor .part').filter(p=>p.offsetParent).forEach((p,k)=>run([p.querySelector('header'),...p.querySelectorAll('li,.names>*,.none')],520+k*130,36));
+  run(all('#band'),0,0);run(all('.chart>header'),420,0);run(all('#months button'),420,22);
+  all('.floor .part').filter(p=>p.offsetParent).forEach((p,k)=>run([p.querySelector('header'),...p.querySelectorAll('li,.names>*,.none,.dn')],520+k*130,36));
 }
 /* 글자를 하나씩 감싸되 자간이 그대로이게 원래 자리에 맞춘다. 다 올라오면 원래 글로 되돌린다 */
 function letters(el){
@@ -406,9 +424,18 @@ function letters(el){
   spans.forEach((s,i)=>{const d=spots[i][0]-s.getBoundingClientRect().left;if(Math.abs(d)<20)s.style.marginLeft=d+'px'});
   return{spans,done:()=>{if(el.isConnected)el.replaceChildren(...copy)}};
 }
+/* 카드 안 스크롤: 넘치는지 재서 long과 more를 붙인다. 달을 바꾸면 맨 위부터, 키보드로도 내려갈 수 있게 */
+const lists=[...document.querySelectorAll('#main .part+.part>header+*')],more=e=>e.classList.toggle('more',e.scrollHeight-e.clientHeight-e.scrollTop>1);
+const fitLists=()=>lists.forEach(e=>{const on=e.scrollHeight-e.clientHeight>1;e.classList.toggle('long',on);if(on)e.tabIndex=0;else e.removeAttribute('tabindex');e.style.setProperty('--sb',e.offsetWidth-e.clientWidth+'px');more(e)});
+lists.forEach(e=>{
+  e.addEventListener('scroll',()=>more(e),{passive:true});
+  e.insertAdjacentHTML('afterend',`<button class="dn" type="button" aria-label="${e.parentNode.querySelector('h2').textContent} 아래로 더 보기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></button>`);
+  e.nextElementSibling.addEventListener('click',()=>{e.focus({preventScroll:true});e.scrollBy({top:e.clientHeight/2,behavior:still()?'auto':'smooth'})});
+});addEventListener('resize',fitLists);
 function afterRender(){
+  lists.forEach(e=>{e.scrollTop=0});fitLists();
   if(shownY===null)enter();
-  if(shownY!==null&&shownY!==Y){scrollTo(0,0);slide(TABS.indexOf(Y)>TABS.indexOf(shownY)?1:-1)}
+  if(shownY!==null&&shownY!==Y){scrollTo(0,0);arrive(TABS.indexOf(Y)>TABS.indexOf(shownY)?1:-1)}
   shownY=Y;
 }
 
@@ -416,13 +443,18 @@ let PDF=false,busy=false;
 let DL=null;
 (window.claude?claude.use('downloads'):Promise.resolve(null)).then(d=>{DL=d||null}).catch(()=>{DL=null}).finally(()=>{PDF=true;const b=document.getElementById('pdf');if(b)b.classList.add('on')});
 const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('lib'));document.head.appendChild(s)});
-/* 캡처용 복사본에는 화면에서 쓰던 그래프 크기가 박혀 있어서, PDF 폭에 맞춰 다시 잡는다 */
+/* 캡처용 복사본에는 화면에서 쓰던 그래프 크기가 박혀 있어서, PDF 폭에 맞춰 다시 잡는다.
+   SVG 안의 글자는 PDF에서 웹 글꼴을 못 읽어서, 막대 위 숫자는 같은 자리에 보통 글자로 옮겨 적는다 */
 const redraw=doc=>{const g=doc.getElementById('svg');g.removeAttribute('style');draw(false,g);
+  const o=g.parentNode.getBoundingClientRect();
+  g.querySelectorAll('.lab').forEach(t=>{const r=t.getBoundingClientRect(),s=doc.createElement('span');s.textContent=t.textContent;
+    s.style.cssText=`position:absolute;left:${r.left-o.left}px;top:${r.top-o.top}px;font-size:var(--t4);line-height:normal;white-space:nowrap;font-weight:${t.getAttribute('font-weight')};color:${t.getAttribute('fill')}`;
+    g.parentNode.append(s);t.remove()});
   doc.querySelectorAll('.logo svg').forEach(g=>g.removeAttribute('style'))};
 let toastT;
 const toast=(t,ms)=>{const el=document.getElementById('toast');clearTimeout(toastT);el.classList.add('on');el.textContent=t;if(ms)toastT=setTimeout(()=>el.classList.remove('on'),ms)};
 async function savePdf(){
-  if(busy)return;busy=true;
+  if(busy||leaving)return;busy=true;
   toast('PDF 만드는 중…');
   try{
     if(!window.html2canvas)await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
@@ -432,7 +464,7 @@ async function savePdf(){
     document.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().endTime!==Infinity)a.finish()});
     document.documentElement.classList.add('shot');
     let job;
-    try{job=html2canvas(document.body,{scale:2,backgroundColor:tok('--shell'),useCORS:true,logging:false,windowWidth:1280,windowHeight:800,width:1280,scrollX:0,scrollY:0,onclone:redraw})}
+    try{job=html2canvas(document.body,{scale:2,backgroundColor:tok('--gray'),useCORS:true,logging:false,windowWidth:1280,windowHeight:800,width:1280,scrollX:0,scrollY:0,onclone:redraw})}
     finally{document.documentElement.classList.remove('shot')}
     const name=Y==='roster'?'삐에뜨로 성가대 단원 명단.pdf':`삐에뜨로 성가대 회비 ${Y}년 ${M+1}월.pdf`;
     const canvas=await job;
@@ -456,16 +488,16 @@ function defs(){
   const down=(id,stops)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
   return '<defs>'+down('bar-on',HUES.map((c,i)=>[[0,.42,.68,1][i],c,1]))+'</defs>';
 }
-/* 등장: 테두리가 서고 → 막대마다 다른 시점과 속도로 한 번에 차오르고 → 테두리는 다 찰 즈음 먼저 사라진다. 마지막 모습은 막대만
+/* 처음 열 때 한 번: 테두리가 서고 → 막대마다 다른 시점과 속도로 한 번에 차오르고 → 테두리는 다 찰 즈음 먼저 사라진다. 마지막 모습은 막대만
    BEAT: [테두리 시작, 채우기 시작, 채우는 시간] (ms). 빠른 막대는 먼저, 느린 막대는 한참 뒤에 끝난다. 되돌아오거나 멈칫하지 않는다 */
 const BEAT=[[0,60,1300],[90,0,520],[40,160,900],[150,40,1700],[70,220,560],[20,0,1500],[180,120,800],[110,300,420],[210,80,1100],[60,260,1450],[160,20,680],[30,140,1000]];
 const PICKED=[180,1900],WAIT=420,RISE=420,FADE=220;
 function intro(){
   svg.querySelectorAll('.b').forEach((g,i)=>{
     const fr=g.querySelector('.fr'),fi=g.querySelector('.fi');if(!fr)return;
-    const hold=shownY===null?HOLD:0,[t0,...own]=BEAT[i],[wait,time]=i===M?PICKED:own,at=hold+WAIT+wait;
+    const [t0,...own]=BEAT[i],[wait,time]=i===M?PICKED:own,at=HOLD+WAIT+wait;
     const up=[{transform:`translateY(${fr.dataset.h}px)`},{transform:'translateY(0px)'}];
-    fr.animate(up,{duration:RISE,delay:hold+t0,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});
+    fr.animate(up,{duration:RISE,delay:HOLD+t0,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});
     fr.animate([{opacity:1},{opacity:0}],{duration:FADE,delay:at+time*.3,easing:'ease-out',fill:'both'}).onfinish=()=>fr.remove();
     fi.animate(up,{duration:time,delay:at,easing:'cubic-bezier(.25,.8,.25,1)',fill:'backwards'});
     g.querySelector('.lab').animate([{opacity:0},{opacity:1}],{duration:RISE,delay:at+time*.6,easing:'ease-out',fill:'backwards'});
@@ -490,7 +522,7 @@ function draw(play,el=svg){
       const c=Math.min(8,w*.22,h),box=`d="M${x} ${yy+h}V${yy+c}a${c} ${c} 0 0 1 ${c} ${-c}h${w-2*c}a${c} ${c} 0 0 1 ${c} ${c}V${yy+h}z"`;
       s+=`<g class="fi"><path ${box} fill="${BAR}"/><path class="hue" ${box} fill="url(#bar-on)" opacity="${sel?1:0}"/></g>`;
       if(play)s+=`<path class="fr" data-h="${h+1}" d="M${x+.5} ${H}V${yy+.5+c}a${c} ${c} 0 0 1 ${c} ${-c}h${w-1-2*c}a${c} ${c} 0 0 1 ${c} ${c}V${H}" fill="none" stroke="${sel?INK:BAR}"/>`;
-      s+=`<text class="lab" x="${x}" y="${yy-8}" font-size="${T4}" font-weight="${sel?600:400}" fill="${sel?INK:INK3}">${man(v)}</text>`;
+      s+=`<text class="lab" x="${x+w/2}" y="${yy-8}" text-anchor="middle" font-size="${T4}" font-weight="${sel?600:400}" fill="${sel?INK:INK3}">${man(v)}</text>`;
     }
     s+='</g>';
   });
@@ -499,18 +531,19 @@ function draw(play,el=svg){
   el.querySelectorAll('.b').forEach(g=>g.addEventListener('click',()=>go(Y,+g.dataset.i)));
   if(play)intro();
 }
-let wasY=0;
-addEventListener('scroll',()=>{
-  const c=document.documentElement.classList,y=scrollY,end=y+innerHeight>=document.documentElement.scrollHeight-8;
-  c.toggle('down',y>8);
-  if(Math.abs(y-wasY)>6||y<=8||end){c.toggle('away',y>wasY&&y>8&&!end);wasY=y}
-},{passive:true});
+addEventListener('scroll',()=>{document.documentElement.classList.toggle('down',scrollY>8);past()},{passive:true});
 new ResizeObserver(()=>{if(drawn!==svg.clientWidth+'x'+svg.clientHeight)draw()}).observe(fig);
 /* 인쇄할 때는 A4 폭(여백 뺀 703px)에 맞춰 다시 그리고, 끝나면 화면 크기로 되돌린다 */
-const paper=on=>{fig.style.cssText=on?'--gut:12px;flex:none;width:703px;height:200px':'';draw()};
+const paper=on=>{fig.style.cssText=on?'--gut:12px;flex:none;min-height:0;width:703px;height:200px':'';draw()};
 addEventListener('beforeprint',()=>paper(true));addEventListener('afterprint',()=>paper(false));
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'&&M>0)go(Y,M-1);if(e.key==='ArrowRight'&&M<11)go(Y,M+1)});
-const fromHash=()=>{if(location.hash==='#roster'){Y='roster'}else{const m=location.hash.match(/^#m(\d{4})-(\d{1,2})$/);if(m&&D.years[m[1]]){Y=m[1];M=Math.min(11,Math.max(0,+m[2]-1))}else if(Y==='roster')Y=years[years.length-1]}render()};
+const fromHash=()=>{
+  let y=D.current,m=Math.max(0,last(y));const h=location.hash.match(/^#m(\d{4})-(\d{1,2})$/);
+  if(location.hash==='#roster'){y='roster';m=M}
+  else if(h&&D.years[h[1]]){y=h[1];m=Math.min(11,Math.max(0,+h[2]-1))}
+  const show=()=>{Y=y;M=m;render()};
+  if(shownY===null||still()||(y===shownY&&!leaving))show();else leave(y,show);
+};
 window.addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
